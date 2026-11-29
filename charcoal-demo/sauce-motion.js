@@ -44,6 +44,8 @@ export function preloadSauceBottles(layers) {
 }
 
 export function surfacePoint(layer, width, progress) {
+  // A scene may give a layer its own path (the hot dog's lanes along the sausage).
+  if (layer.point) return layer.point(progress, width);
   if (layer.path === 'drizzle' || layer.path === 'stripe') {
     // Seen from above (photo scenes): the line runs down the food. layer.y is
     // its top, layer.height its length; a drizzle swings side to side with

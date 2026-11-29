@@ -78,6 +78,13 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     node.className = 'art-shish'
     art.append(node)
     count++
+  } else if (profile.layout === 'hotdog') {
+    // A still of the builder's hot dog scene, made from the same layers.
+    art.dataset.visual = 'hotdog'
+    const node = image(product.hotdog.card, eager, onError)
+    node.className = 'art-hotdog'
+    art.append(node)
+    count++
   } else if (product.art) {
     // Hand-placed cut-outs: positions are shares of the tile width.
     art.dataset.visual = 'art'

@@ -177,7 +177,23 @@ const shishCooked = group('cooked', 'Cooked with your chicken', [
   option('no-veggie', 'No Veggie'),
 ])
 
+// Hot dogs (client brief, 29 November 2026): only toppings that belong on a
+// hot dog. Salad items, Plain and the vegetable preferences are not offered;
+// anything else can go in the special request. Fried onions are ready in the
+// scene but are not offered until the shop confirms their price.
+const friedOnionsPriceConfirmed = false
+const hotDogToppings = {
+  ...group('toppings', 'Toppings', [
+    extras[0], extras[2],
+    ...(friedOnionsPriceConfirmed ? [option('fried-onions', 'Fried onions', 0, { layerKeys: ['fried-onions'] })] : []),
+    extras[1],
+  ], 'photos'),
+}
+const hotDogPreferences = group('preferences', 'Preferences', [preferences[4]])
+
 export const optionPolicies = {
+  hotdog: [hotDogToppings, sauceGroup],
+  'hotdog-cheese': [hotDogToppings, sauceGroup, hotDogPreferences],
   chips: [chipsSize, seasoning, sideSauces],
   nuggets: [nuggetCount, sideSauces],
   burger: toppingsGroups,

@@ -1,34 +1,22 @@
-const hotDogPhoto = './assets/products/hot-dog.webp';
+const cards = './assets/hotdog/card-';
+
+// Hot dogs are shown in their own scene (hotdog-scene.js): an open roll with
+// the sausage inside it. `base` lists the toppings the product comes with.
+const hotDog = (id, name, basePricePence, base, policy, components) => ({
+  id,
+  name,
+  basePricePence,
+  image: cards + id + '.webp',
+  categoryId: 'hot-dogs',
+  policy,
+  visual: 'hot-dog',
+  hotdog: { base, card: cards + id + '.webp' },
+  components,
+});
 
 export default [
-  {
-    id: 'hot-dog',
-    name: 'Hot Dog',
-    basePricePence: 470,
-    image: hotDogPhoto,
-    categoryId: 'hot-dogs',
-    policy: 'burger',
-    visual: 'hot-dog',
-    components: ['dog-bottom', 'sausage', 'dog-top'],
-  },
-  {
-    id: 'hot-dog-with-cheese',
-    name: 'Hot Dog with Cheese',
-    basePricePence: 490,
-    image: hotDogPhoto,
-    categoryId: 'hot-dogs',
-    policy: 'burger',
-    visual: 'hot-dog',
-    components: ['dog-bottom', 'sausage', 'cheese', 'dog-top'],
-  },
-  {
-    id: 'hot-dog-with-cheese-and-egg',
-    name: 'Hot Dog with Cheese and Egg',
-    basePricePence: 580,
-    image: hotDogPhoto,
-    categoryId: 'hot-dogs',
-    policy: 'burger',
-    visual: 'hot-dog',
-    components: ['dog-bottom', 'sausage', 'cheese', 'egg', 'dog-top'],
-  },
+  hotDog('hot-dog', 'Hot Dog', 470, [], 'hotdog', ['dog-bottom', 'sausage', 'dog-top']),
+  hotDog('hot-dog-with-cheese', 'Hot Dog with Cheese', 490, ['cheese'], 'hotdog-cheese', ['dog-bottom', 'sausage', 'cheese', 'dog-top']),
+  hotDog('hot-dog-with-cheese-and-egg', 'Hot Dog with Cheese and Egg', 580, ['cheese', 'egg'], 'hotdog-cheese',
+    ['dog-bottom', 'sausage', 'cheese', 'egg', 'dog-top']),
 ];
