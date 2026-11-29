@@ -27,7 +27,7 @@ Client brief, 29 November 2026.
   - Groups: Pieces, Choose your drink (required), Sauces, Chips (Salt on chips, Vinegar on chips, offered on meals by the live menu), Special requests.
   - No burger toppings or preferences.
   - Sauces are for the nuggets; nothing is put on the chips unless chosen there.
-- **Open (client):** how many nuggets Deal 4 has, and the price of 9 in the meal. The meal shows 6 pieces. 9 appears once `mealNineUpgradePence` in `catalog.js` is set.
+- **Client decision (29 November 2026):** Deal 4 has 6 nuggets; 3 more cost +£1.50 (`mealNineUpgradePence = 150`). Meal cards show a plain bottle, which changes when the customer chooses a drink.
 
 ## Visuals
 

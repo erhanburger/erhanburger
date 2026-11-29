@@ -198,3 +198,4 @@
 - Bağımsız görsel eleştirmen: tur 1 4,9, tur 2 5,2 (RED). Tur 3 düzeltmeleri: şekil çeşitleri yeniden üretildi, 9'da altılı yerinde kalıyor, kartlar sahneyle aynı, gölgeler ve içecek boyutu.
 - Tur 3 sonucu: eleştirmen 5,8/10, RED (4,9 → 5,2 → 5,8). Düzelenler: klon görünüm, hayalet nugget, 9'da altılının yerinde kalması, patates tepsisi, içecek oranı, kartların sahneyle eşleşmesi, QA'nın bulduğu tuz/sirke hatası. Kalanlar (eleştirmene göre ancak gerçek fotoğrafla çözülür): sos fiziği (parlaklık, emilme, damlama), ortak ışık ve gölge, doğal yığın derinliği. Yedi sos birden seçilince çizgiler şerit bandı oluşturuyor.
 - QA (bağımsız): engelleyici yok. Bulunan büyük hata (Deal 4'te tuz/sirke nuggets üzerine düşüyordu) düzeltildi; 6 parçada BBQ'nun mayonezi örtmesi düzeltildi.
+- Kullanıcı kararı: Deal 4'te 6 nugget doğru; 9 parça +£1.50 (Deal 4 9 parça = £9.30). Meal kartlarında nötr şişe (Deal 4 ve tutarlılık için Deal 5); müşteri içeceğini seçince değişir.

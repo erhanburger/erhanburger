@@ -196,10 +196,9 @@ const hotDogMealToppings = group('toppings', 'Toppings', [
   ...hotDogToppings.options,
 ], 'photos')
 
-// Deal 4: the nuggets' own groups plus the drink. The live menu does not say
-// how many nuggets the meal has or what 9 cost in it: it is shown with 6, and
-// 9 is offered once the shop confirms the upgrade price (pence, or null).
-const mealNineUpgradePence = null
+// Deal 4: the nuggets' own groups plus the drink. The meal has 6 nuggets and
+// 3 more cost £1.50 (client, 29 November 2026).
+const mealNineUpgradePence = 150
 const mealNuggetCount = { ...group('pieces', 'Pieces', [
   nuggetCount.options[0],
   ...(mealNineUpgradePence === null ? [] : [{ ...nuggetCount.options[1], pricePence: mealNineUpgradePence }]),

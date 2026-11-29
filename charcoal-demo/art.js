@@ -107,14 +107,13 @@ export function productArt(product, { eager = false, className = '' } = {}) {
       chips.className = 'art-nuggets-chips'
       art.append(chipsTray, chips)
       count += 2
-      const choice = product.optionGroups.flatMap(group => group.options).find(option => option.id === product.cardChoices?.[0])
-      if (choice) {
-        const can = image(choice.cutout ?? choice.image, eager, onError)
-        can.className = 'art-nuggets-drink'
-        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .42 : .12) * 100 + '%'
-        art.append(can)
-        count++
-      }
+      // The drink is the customer's choice: the card shows the same plain
+      // bottle as the builder before a drink is chosen.
+      const can = image('./assets/props/drink-placeholder.webp', eager, onError)
+      can.className = 'art-nuggets-drink'
+      can.style.width = '16%'
+      art.append(can)
+      count++
     }
   } else if (profile.layout === 'hotdog') {
     // A still of the builder's hot dog scene, made from the same layers.
@@ -124,21 +123,16 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     art.append(node)
     count++
     if (product.hotdog.meal) {
-      // Meal deal: the same hot dog with its chips and the card's drink.
+      // Meal deal: the same hot dog with its chips and the plain bottle the
+      // builder shows until the customer chooses a drink.
       art.dataset.meal = 'true'
       const chips = image(product.hotdog.meal.chips, eager, onError)
       chips.className = 'art-hotdog-chips'
-      const drinkId = product.cardChoices?.[0]
-      const choice = product.optionGroups.flatMap(group => group.options).find(option => option.id === drinkId)
-      art.append(chips)
-      count++
-      if (choice) {
-        const can = image(choice.cutout ?? choice.image, eager, onError)
-        can.className = 'art-hotdog-drink'
-        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .3 : .1) * 100 + '%'
-        art.append(can)
-        count++
-      }
+      const can = image('./assets/props/drink-placeholder.webp', eager, onError)
+      can.className = 'art-hotdog-drink'
+      can.style.width = '12%'
+      art.append(chips, can)
+      count += 2
     }
   } else if (product.art) {
     // Hand-placed cut-outs: positions are shares of the tile width.
