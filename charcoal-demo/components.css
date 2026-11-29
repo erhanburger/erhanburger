@@ -270,6 +270,38 @@ html.has-sheet { overflow: hidden; }
 .field textarea { resize: vertical; }
 .field input::placeholder, .field textarea::placeholder, .search input::placeholder { color: var(--ink-2); opacity: 1; }
 
+/* Special requests: one note per item, on product pages and in the basket. */
+.request-field { display: grid; gap: 6px; }
+.request-field label { font: 700 var(--t-small)/1.2 var(--font-text); }
+.request-field label span { margin-left: 2px; color: var(--ink-2); font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.request-field textarea {
+  width: 100%;
+  min-height: calc(var(--tap) + 20px);
+  padding: 10px 12px;
+  border: var(--border);
+  border-radius: var(--r-1);
+  background: var(--slip);
+  font-size: 16px; /* 16px or more: iOS does not zoom the page on focus */
+  line-height: 1.35;
+  resize: none;
+  field-sizing: content;
+  max-height: 8.5em;
+}
+.request-field textarea::placeholder { color: var(--ink-2); opacity: 1; }
+.request-field textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.request-foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.request-help { color: var(--ink-2); font-size: var(--t-label); line-height: 1.35; }
+.request-count { flex: none; color: var(--ink-2); font: 500 var(--t-label)/1 var(--font-mono); }
+.request-count.is-full { color: var(--fire); }
+.request-group .group-head { display: flex; }
+.request-simple { margin: 0 0 var(--s-4); }
+.basket-request-edit { min-height: var(--tap); padding: 0 var(--s-2); border: 0; background: none; color: var(--ink); font: 600 var(--t-small)/1 var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.basket-request-edit:hover { color: var(--fire); }
+.basket-request { display: grid; gap: var(--s-2); margin: 0 0 var(--s-3) 3ch; }
+.basket-request-actions { display: flex; align-items: center; gap: var(--s-2); }
+.basket-request-cancel { min-height: var(--tap); padding: 0 var(--s-3); border: 0; background: none; color: var(--ink-2); font: 600 var(--t-small)/1 var(--font-text); text-decoration: underline; cursor: pointer; }
+.tl--request { color: var(--ink); font-style: italic; overflow-wrap: anywhere; }
+
 /* ---------- 4. Product art: the builder scene at rest, on the same dark pass ---------- */
 .art {
   --art-scale: 1;

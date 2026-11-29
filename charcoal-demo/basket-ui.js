@@ -6,6 +6,7 @@
 import { catalog, choiceSummary, formatPrice, getUnitPricePence } from './catalog.js'
 import { readBasket, saveBasket, maxQuantity, readLastOrder, saveLastOrder } from './basket-storage.js'
 import { orderContact, openingStatus } from './order-config.js'
+import { cleanRequest, createRequestField } from './special-requests.js'
 
 function make(tag, className, label) {
   const node = document.createElement(tag)
@@ -33,7 +34,7 @@ export const basketDialogMarkup = `
         <input id="order-name" type="text" maxlength="40" autocomplete="given-name" placeholder="So we know who it’s for">
       </div>
       <div class="field">
-        <label for="order-note">Note for the kitchen <span>optional</span></label>
+        <label for="order-note">Note for the whole order <span>optional</span></label>
         <textarea id="order-note" rows="1" maxlength="300" placeholder="For example, extra napkins"></textarea>
       </div>
     </div>
@@ -77,6 +78,7 @@ function currentBasket() {
       name: product.name,
       unitPricePence: getUnitPricePence(product, new Set(line.optionIds)),
       options: choiceSummary(product, line.optionIds),
+      request: cleanRequest(line.request),
     })
   }
   return lines
@@ -94,6 +96,7 @@ function messageLines(basket, { note = '', name = '' } = {}) {
     push('*' + (index + 1) + '. ' + line.name + '*  x' + line.quantity + '  →  ' +
       formatPrice(line.quantity * line.unitPricePence), 'item', index)
     for (const option of line.options) push('   ' + option, 'option', index)
+    if (line.request) push('   📝 Request: ' + line.request, 'request', index)
     push('', 'end', index)
   }
   push(rule, 'rule')
@@ -243,8 +246,58 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
     remove.dataset.basketAction = 'remove'
     remove.setAttribute('aria-label', 'Remove ' + line.name + ' from basket')
     remove.addEventListener('click', () => changeQuantity(index, -line.quantity, 'remove'))
-    controls.append(stepper, remove)
+    const edit = make('button', 'basket-request-edit', line.request ? 'Edit request' : 'Add request')
+    edit.type = 'button'
+    edit.dataset.basketAction = 'request'
+    edit.setAttribute('aria-label', (line.request ? 'Edit special request for ' : 'Add a special request for ') + line.name)
+    edit.setAttribute('aria-expanded', 'false')
+    edit.addEventListener('click', () => editRequest(index, controls, edit))
+    controls.append(stepper, edit, remove)
     return controls
+  }
+
+  // Changes one line's special request in place. The same item with the same
+  // choices and request is then one line with the quantities added.
+  function editRequest(index, controls, button) {
+    const open = controls.nextElementSibling?.classList.contains('basket-request')
+    if (open) {
+      controls.nextElementSibling.remove()
+      button.setAttribute('aria-expanded', 'false')
+      return
+    }
+    const line = basket[index]
+    const box = make('div', 'basket-request')
+    const field = createRequestField({ value: line.request, compact: true })
+    const save = make('button', 'button button--small', 'Save request')
+    save.type = 'button'
+    const cancel = make('button', 'basket-request-cancel', 'Cancel')
+    cancel.type = 'button'
+    const actions = make('div', 'basket-request-actions')
+    actions.append(save, cancel)
+    box.append(field.node, actions)
+    controls.after(box)
+    button.setAttribute('aria-expanded', 'true')
+    field.input.focus()
+    cancel.addEventListener('click', () => {
+      box.remove()
+      button.setAttribute('aria-expanded', 'false')
+      button.focus()
+    })
+    save.addEventListener('click', () => {
+      const request = field.value
+      const twin = basket.find((other, at) => at !== index && other.productId === line.productId &&
+        JSON.stringify(other.optionIds) === JSON.stringify(line.optionIds) && other.request === request)
+      if (twin) {
+        twin.quantity = Math.min(maxQuantity, twin.quantity + line.quantity)
+        basket.splice(index, 1)
+      } else line.request = request
+      saveBasket(basket)
+      render()
+      status.textContent = request ? 'Special request saved for ' + line.name + '.' : 'Special request removed from ' + line.name + '.'
+      const target = twin ?? line
+      const rows = items.querySelectorAll('.ticket-item')
+      rows[basket.indexOf(target)]?.querySelector('[data-basket-action="request"]')?.focus()
+    })
   }
 
   function emptyState() {
@@ -306,7 +359,8 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
     const list = make('ul', '')
     for (const line of order.lines) {
       list.append(make('li', '', line.quantity + ' × ' + line.name +
-        (line.options.length ? ' (' + line.options.join(', ') + ')' : '') + ' — ' +
+        (line.options.length ? ' (' + line.options.join(', ') + ')' : '') +
+        (line.request ? ' · Request: ' + line.request : '') + ' — ' +
         formatPrice(line.quantity * line.unitPricePence)))
     }
     box.append(list, make('p', 'last-order-total', 'Total ' + formatPrice(order.totalPence)))
@@ -374,7 +428,7 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
   })
   $('#confirm-sent').addEventListener('click', () => {
     const order = { sentAt: new Date().toISOString(), totalPence: total(),
-      lines: basket.map(({ name, quantity, unitPricePence, options }) => ({ name, quantity, unitPricePence, options })) }
+      lines: basket.map(({ name, quantity, unitPricePence, options, request }) => ({ name, quantity, unitPricePence, options, request })) }
     saveLastOrder(order)
     basket = []
     saveBasket(basket)
@@ -453,9 +507,10 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
     confirmation = null
     const existing = basket.find(item => item.productId === line.productId &&
       item.unitPricePence === line.unitPricePence &&
-      JSON.stringify(item.optionIds) === JSON.stringify(line.optionIds))
+      JSON.stringify(item.optionIds) === JSON.stringify(line.optionIds) &&
+      item.request === cleanRequest(line.request))
     if (existing) existing.quantity = Math.min(maxQuantity, existing.quantity + 1)
-    else basket.push({ ...line, quantity: 1 })
+    else basket.push({ ...line, request: cleanRequest(line.request), quantity: 1 })
     saveBasket(basket)
     return existing?.quantity ?? 1
   }

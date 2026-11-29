@@ -7,6 +7,7 @@ import { productProfile } from './product-profiles.js'
 import { createBasketUI } from './basket-ui.js'
 import { initShell, make } from './shell.js'
 import { productArt } from './art.js'
+import { createRequestField } from './special-requests.js'
 
 const requestedProduct = new URLSearchParams(location.search).get('product')
 const match = requestedProduct === null ? { product: halfPounder, preset: [] } : findProduct(requestedProduct)
@@ -53,6 +54,12 @@ for (const [a, b] of optionConflicts) {
 }
 const lockedGroups = product.optionGroups.filter(group => group.options.every(option => option.locked))
 const groups = product.optionGroups.filter(group => !lockedGroups.includes(group))
+// Every orderable item takes a special request. With choices it is the last
+// tab; without, it sits under the item. A fresh field per page, so a note
+// never carries over to another item.
+const request = createRequestField()
+const requestGroup = { id: 'special-requests', name: 'Special requests', options: [], min: 0, max: 0, request: true }
+if (groups.length) groups.push(requestGroup)
 const isRequired = group => group.min > 0 && !group.defaultOptionIds?.length
 let activeGroup = groups.find(isRequired) ?? groups[0]
 let phase = 'build' // build | added
@@ -113,6 +120,10 @@ function renderGroups() {
     builder.classList.add('is-simple')
     tabs.hidden = true
     intro.textContent = 'Nothing to choose: it comes as it is. Add it on its own or alongside your meal.'
+    const notes = make('section', 'request-simple')
+    notes.setAttribute('aria-label', 'Special requests')
+    notes.append(request.node)
+    groupsNode.append(notes)
     renderPairings()
     const back = make('a', 'text-link', 'Back to ' + categoryName.toLowerCase())
     back.href = menuHref
@@ -141,6 +152,12 @@ function renderGroups() {
     section.setAttribute('aria-labelledby', heading.id)
     const head = make('div', 'group-head')
     head.append(heading)
+    if (group.request) {
+      section.classList.add('request-group')
+      section.append(head, request.node)
+      groupsNode.append(section)
+      continue
+    }
     if (required) head.append(make('span', 'required-tag', 'Required'))
     const free = group.options.every(({ pricePence }) => !pricePence)
     const note = group.max === 1 && group.min === 1 ? (free ? 'Choose one · included in the price' : 'Choose one') :
@@ -392,6 +409,7 @@ function addToBasket() {
     unitPricePence: getUnitPricePence(product, selected),
     optionIds: choices.map(option => option.id),
     options: choiceSummary(product, choices.map(option => option.id)),
+    request: request.value,
   })
   phase = 'added'
   builder.classList.add('is-added')
@@ -417,6 +435,7 @@ function addToBasket() {
 // "Make another" starts the same item again from its standard choices.
 function startAgain() {
   selected.clear()
+  request.value = ''
   for (const id of createDefaultSelections(product, preset)) selected.add(id)
   backToBuild()
   for (const group of groups) setGroupError(group, '')
@@ -454,6 +473,13 @@ if (foundProduct) {
   replay.hidden = preview.visual === 'photo'
   replay.addEventListener('click', () => Scene.replay())
   addButton.addEventListener('click', addToBasket)
+  // A changed note makes a new line, so the button offers to add again.
+  request.input.addEventListener('input', backToBuild)
+  // On phones the keyboard covers the lower screen: keep the note in view.
+  request.input.addEventListener('focus', () => {
+    if (stacked.matches) return
+    setTimeout(() => request.node.scrollIntoView({ block: 'nearest', behavior: 'auto' }), 320)
+  })
   makeAnother.addEventListener('click', startAgain)
   stacked.addEventListener('change', () => activeGroup && showGroup(activeGroup))
 } else {
