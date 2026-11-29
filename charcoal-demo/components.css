@@ -1604,3 +1604,20 @@ html.has-sheet { overflow: hidden; }
 /* Product pages carry the brand red at the top. */
 .page-builder .builder { border-top: 4px solid var(--brand-red); }
 .menu-ticket { background: #fff; border-color: var(--brand-red); }
+/* QA round 1. */
+.basket-dialog .button--ghost { --bg: transparent; --fg: var(--brand-black); border-color: var(--brand-black); }
+.basket-dialog .button--ghost:hover { --bg: #f2f2f2; }
+/* Small red text on black uses the light red (6.4:1). */
+.surface-dark .required-tag, .surface-dark .menu-group-no, .surface-dark .category-no, .surface-dark .category-link .category-count { color: var(--fire-soft); }
+/* Focus rings drawn outside light cards sit on black: use the light ring. */
+.surface-dark .category-card:focus-visible,
+.surface-dark .menu-item:has(.menu-card-link:focus-visible),
+.surface-dark .deal-card:has(.deal-link:focus-visible),
+.surface-dark .pairing:has(.pairing-name:focus-visible) { outline-color: var(--focus-on-dark); }
+/* The smallest phones (320 × 568): one row of choices shows and scrolls, so the
+   order bar stays on screen. */
+@media (max-width: 899px) and (max-height: 600px) {
+  .builder { --tile-row: 84px; }
+  .controls { height: calc(44px + var(--s-2) + 1.35 * var(--tile-row)); }
+  .builder-title h1 { font-size: 1.3rem; }
+}
