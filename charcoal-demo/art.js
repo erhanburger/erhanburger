@@ -111,7 +111,7 @@ export function productArt(product, { eager = false, className = '' } = {}) {
       if (choice) {
         const can = image(choice.cutout ?? choice.image, eager, onError)
         can.className = 'art-nuggets-drink'
-        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .6 : .16) * 100 + '%'
+        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .42 : .12) * 100 + '%'
         art.append(can)
         count++
       }
