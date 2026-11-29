@@ -45,3 +45,10 @@
 - Every critic, QA and customer brief names those related products and pages explicitly and asks the agent to check the home page and the meal deals for consistency. Customer agents also browse from the home page, not only from direct product links.
 - "Kept for a separate review" is never a silent exclusion: it goes in the client report as an open item.
 - Motion is checked frame by frame on every layout variant of a scene (standalone product and meal deal, phone and desktop): the bottle's nozzle must sit on the end of the sauce line as it forms. A still of the finished picture does not prove the motion is right (client correction, 29 November 2026: on Deal 5 the bottle ran ahead of the sauce).
+
+## Permanent meal architecture (client brief, 29 November 2026)
+
+- A meal deal is the main product's own scene and options plus the shared meal sides (`meal-sides.js`: chips and the chosen drink). It never uses the generic burger `meal` policy or a single stand-in component for its main item. Deal 4 (nuggets) and Deal 5 (hot dog) follow this; Deals 1, 2, 3 and 6 still use the older shared meal scene and should move when their products are reworked.
+- Before a drink is chosen, a neutral bottle stands in; a brand is never shown as the customer's choice.
+- Portion choices change the real number of pieces on screen; size is never faked by scaling one image.
+- Unverified meal prices (e.g. 9 nuggets in a meal) are not guessed: the option stays hidden behind a named constant and the client is asked.

@@ -23,7 +23,7 @@ const sauceLines = {
     colours: ['#9a5a3c', '#f0a982', '#ffe0cc'] },
   'bbq-sauce': { row: 'middle', lift: .75, turns: 6, amp: .006, thickness: 0.0119 },
   mustard: { row: 'back', lift: .95, turns: 5, amp: .004, thickness: 0.0106 },
-  'chilli-sauce': { row: 'front', lift: .97, turns: 7, amp: .003, thickness: 0.0106,
+  'chilli-sauce': { row: 'back', lift: .32, turns: 7, amp: .003, thickness: 0.0106,
     colours: ['#4c0d06', '#a8190c', '#ff7a4a'] },
 }
 
@@ -201,7 +201,7 @@ export const NuggetScene = (() => {
     rig.prepend(plate)
     if (product.nuggets.meal) {
       stage.dataset.meal = 'true'
-      sides = createMealSides({ rig, options, chips: product.nuggets.meal.chips, chipsTray: true, drinkScale: .42, animate, drop: node => drop(node) })
+      sides = createMealSides({ rig, options, chips: product.nuggets.meal.chips, chipsTray: true, drinkScale: .5, animate, drop: node => drop(node) })
       sides.update(selection)
     }
     count = wantedCount()

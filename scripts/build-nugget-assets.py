@@ -19,7 +19,7 @@ W, H = src.size
 def warp(im, seed, strength):
     rnd = random.Random(seed)
     n = 4
-    pad = 30
+    pad = 70
     big = Image.new('RGBA', (W + 2 * pad, H + 2 * pad), (0, 0, 0, 0))
     big.alpha_composite(im, (pad, pad))
     bw, bh = big.size
@@ -46,8 +46,8 @@ def relight(im, angle, amount, warmth):
 
 variants = []
 for i, (flip, strength, angle, amount, warmth) in enumerate([
-    (False, .0, 0, 0, 0), (True, .16, 2.4, .22, .02), (False, .2, 4.0, -.2, -.02),
-    (True, .14, 1.0, .18, .04), (False, .18, 5.2, .2, -.01)]):
+    (False, .0, 0, 0, 0), (True, .07, 2.4, .2, .02), (False, .08, 4.0, -.18, -.02),
+    (True, .06, 1.0, .16, .04), (False, .07, 5.2, .18, -.01)]):
     v = src if i == 0 else warp(ImageOps.flip(src) if flip else src, i * 7, strength)
     if i == 3: v = ImageOps.mirror(v)
     v = relight(v, angle, amount, warmth)
@@ -56,9 +56,9 @@ for i, (flip, strength, angle, amount, warmth) in enumerate([
 
 # Option tiles: a small tray of 6 and of 9, same arrangement as nugget-layout.js.
 six = [(.285, .175), (.5, .185), (.72, .17), (.255, .07), (.49, .06), (.735, .075)]
-nine = [(.3, .205), (.515, .215), (.715, .2), (.27, .06), (.5, .05), (.74, .065), (.235, .13), (.47, .135), (.7, .125)]
+nine = six + [(.37, .122), (.635, .128), (.5, .118)]
 for name, spots in (('6', six), ('9', nine)):
-    PW = 600
+    PW = 420
     PH = int(PW * .42)
     tile = Image.new('RGBA', (PW, PH), (0, 0, 0, 0))
     tray = Image.open(ROOT / 'props/tray.webp').convert('RGBA').resize((PW, int(PW * 560 / 1500)), Image.LANCZOS)
@@ -67,7 +67,7 @@ for name, spots in (('6', six), ('9', nine)):
     for k in order:
         x, y = spots[k]
         v = variants[k % 5].copy()
-        w = int(PW * .23)
+        w = int(PW * .26)
         v = v.resize((w, int(v.height * w / v.width)), Image.LANCZOS).rotate([-9, 7, -3, 12, -14, 4, -6, 15, -11][k], expand=True, resample=Image.BICUBIC)
         sh = Image.new('RGBA', v.size, (20, 10, 4, 0)); sh.putalpha(v.getchannel('A').point(lambda a: int(a * .5)).filter(ImageFilter.GaussianBlur(4)))
         px, py = int(x * PW - v.width / 2), int(PH - y * PW - v.height)

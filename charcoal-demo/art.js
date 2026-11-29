@@ -99,16 +99,19 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     }
     art.append(plate)
     if (product.nuggets.meal) {
+      // The same composition as the builder: chips on their tray, then the drink.
       art.dataset.meal = 'true'
+      const chipsTray = image(trayAsset, eager, onError)
+      chipsTray.className = 'art-nuggets-chips-tray'
       const chips = image(product.nuggets.meal.chips, eager, onError)
-      chips.className = 'art-hotdog-chips'
-      art.append(chips)
-      count++
+      chips.className = 'art-nuggets-chips'
+      art.append(chipsTray, chips)
+      count += 2
       const choice = product.optionGroups.flatMap(group => group.options).find(option => option.id === product.cardChoices?.[0])
       if (choice) {
         const can = image(choice.cutout ?? choice.image, eager, onError)
-        can.className = 'art-hotdog-drink'
-        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .3 : .1) * 100 + '%'
+        can.className = 'art-nuggets-drink'
+        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .6 : .16) * 100 + '%'
         art.append(can)
         count++
       }

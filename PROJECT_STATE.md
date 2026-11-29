@@ -189,3 +189,10 @@
 - Kullanıcı kararları (29 Kasım 2026): Fried onions ücretsiz; önce bizim görselimiz gösterilecek, beğenilmezse ChatGPT. Yumurta sunumu onaylandı. Soğan: müşterinin ızgara fotoğrafındaki tek başına duran dört pişmiş soğan şeridinden.
 - Bağımsız QA (müşteri gibi): engelleyici veya büyük hata yok. 44 ürün, fiyatlar, zorunlu seçimler, 44 ürünlük sepet £208.50, WhatsApp, özel istekler (boş, uzun, özel karakter, düzenleme, birleştirme, yenileme), iPhone 13 geçti. Düzeltilen: 140 karakter sınırı yazılıyor, sepete eklenince not alanı boşalıyor. Açık küçük notlar: Chicken Shish chilli grubunda "Choose at least 1" yazısı tek seçim gibi davranıyor; hot dog'da Salt/Vinegar sos olarak duruyor (canlı menüdeki gibi).
 - Kullanıcı düzeltmesi: Deal 5 (Hot Dog, Chips & Drink) eski burger tarzı hot dog sahnesi ve salata seçenekleriyle kalmıştı (ana sayfada da). Düzeltildi: Deal 5 hot dog sahnesini kullanıyor, yanında patates ve seçilen içecek; seçenekler hot dog'unkiler + meal deal'lere özgü ücretsiz Cheese. Kalıcı kural AGENTS.md ve CLAUDE.md'ye eklendi: ürün değişikliği onu içeren her yere uygulanır, ajan brief'leri ilgili ürünleri ve ana sayfayı listeler.
+
+## Chicken Nuggets ve Deal 4 (29 Kasım 2026)
+
+- Ayrıntılar `docs/design/NUGGETS_SPEC.md`. Nuggets ve Deal 4 tek ortak nuggets sahnesini kullanıyor; meal = ana ürün sahnesi + ortak patates/içecek (`meal-sides.js`, Deal 5 de kullanıyor).
+- Deal 4: Pieces, içecek (zorunlu), Sauces, Chips (salt/vinegar on chips), Special requests; burger seçenekleri kaldırıldı. İçecek seçilmeden nötr şişe.
+- Kullanıcıdan bekleniyor: Deal 4'te kaç nugget var ve 9 parça meal fiyatı. Şimdilik 6 gösteriliyor; 9 seçeneği `mealNineUpgradePence` ile açılır.
+- Bağımsız görsel eleştirmen: tur 1 4,9, tur 2 5,2 (RED). Tur 3 düzeltmeleri: şekil çeşitleri yeniden üretildi, 9'da altılı yerinde kalıyor, kartlar sahneyle aynı, gölgeler ve içecek boyutu.

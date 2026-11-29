@@ -41,7 +41,7 @@ export function paintGlossyTrail(context, layer, progress, alpha, width) {
         if (points[index - k] && !points[index - k].on) gap = k
         else if (points[index + k] && !points[index + k].on) gap = k
       }
-      if (gap < 14) points[index].w *= .45 + .55 * gap / 14
+      if (gap < 14) points[index].w *= .7 + .3 * gap / 14
     }
   }
   const [edge, body, light] = layer.sauce.colours
@@ -106,7 +106,7 @@ export function paintBead(context, layer, progress, alpha, width) {
         if (points[index - k] && !points[index - k].on) gap = k
         else if (points[index + k] && !points[index + k].on) gap = k
       }
-      if (gap < 14) points[index].w *= .45 + .55 * gap / 14
+      if (gap < 14) points[index].w *= .7 + .3 * gap / 14
     }
   }
   const [edge, body, light] = layer.sauce.colours

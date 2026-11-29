@@ -1035,7 +1035,10 @@ html.has-sheet { overflow: hidden; }
 .ng-nugget { position: absolute; display: block; height: auto; max-width: none; user-select: none; }
 .ng-sauce { transition: opacity 200ms; }
 .art .art-nuggets { left: 8%; bottom: 22%; width: 84%; }
-.art[data-meal="true"] .art-nuggets { left: 6%; width: 54%; bottom: 26%; }
+.art[data-meal="true"] .art-nuggets { left: 5%; width: 54%; bottom: 26%; }
+.art-nuggets-chips-tray { position: absolute; left: 58%; bottom: 25%; width: 24%; height: auto; }
+.art-nuggets-chips { position: absolute; left: 58.5%; bottom: 27.5%; width: 23%; height: auto; }
+.art-nuggets-drink { position: absolute; left: 89%; bottom: 25%; height: auto; translate: -50% 0; }
 .art .art-nuggets img { position: absolute; }
 @media (max-width: 899px) {
   .stage[data-visual="nuggets"] .rig { --tag-room: 30px; bottom: 9%; width: min(96cqw, calc((84cqh - var(--tag-room)) / .42), 640px); }

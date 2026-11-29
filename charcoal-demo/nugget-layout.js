@@ -28,11 +28,8 @@ const six = [
   [.285, .175], [.5, .185], [.72, .17],
   [.255, .07], [.49, .06], [.735, .075],
 ]
-const nine = [
-  [.3, .205], [.515, .215], [.715, .2],
-  [.27, .062], [.5, .058], [.735, .066],
-  [.235, .13], [.47, .135], [.7, .125],
-]
+// Nine: the six stay where they are and three more fill the gaps.
+const nine = [...six, [.37, .122], [.635, .128], [.5, .118]]
 
 export function nuggetLayout(count) {
   const spots = count >= 9 ? nine : six
@@ -77,6 +74,6 @@ export function placeNugget(node, nugget) {
     zIndex: String(Math.round(40 - nugget.y * 100)),
     rotate: nugget.rot + 'deg', scale: nugget.flip ? '-1 1' : '',
     // A tight contact shadow and a softer one, so each piece sits on the tray.
-    filter: `brightness(${nugget.tone}) drop-shadow(0 2px 1.5px rgb(30 14 4 / .75)) drop-shadow(0 6px 6px rgb(20 10 4 / .35))`,
+    filter: `brightness(${nugget.tone}) drop-shadow(0 3px 2px rgb(40 18 4 / .9)) drop-shadow(0 8px 9px rgb(25 12 4 / .5))`,
   })
 }
