@@ -1,6 +1,6 @@
 # Hot dog: visual, interaction and option specification
 
-Client brief, 29 November 2026. Applies to Hot Dog, Hot Dog with Cheese and Hot Dog with Cheese and Egg. Meal Deal 5 keeps the shared burger scene until it is reviewed separately. The Special Requests feature from the same brief applies to every product and is described at the end.
+Client brief, 29 November 2026. Applies to Hot Dog, Hot Dog with Cheese, Hot Dog with Cheese and Egg, and Meal Deal 5 (Hot Dog, Chips & Drink: the same scene with its chips and the chosen drink beside the roll; toppings are the hot dog's plus the meal deals' free Cheese from the live menu). Deal 5 was missed at first and added after the client spotted it. The Special Requests feature from the same brief applies to every product and is described at the end.
 
 ## Problems found in the old scene (root causes)
 

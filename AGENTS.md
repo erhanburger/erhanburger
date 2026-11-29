@@ -37,3 +37,10 @@
 - Several sauces must stay distinguishable: each sauce has its own lane and pattern; one sauce never hides another.
 - Every orderable product supports a per-line special request (`special-requests.js`). Requests never change choices, prices or allergy advice.
 - Independent critics' reasoned vetoes are acted on. Failed methods are recorded (e.g. `docs/design/HOTDOG_SPEC.md`, `docs/design/SHISH_IMAGING_PLAN.md`) and not repeated. Work not actually done is never reported as done.
+
+## Permanent rule: a product change covers every place the product appears (client correction, 29 November 2026)
+
+- The hot dog scene and toppings were changed for the three hot dog products but not for Meal Deal 5 (Hot Dog, Chips & Drink), which still showed the old burger-style hot dog and salad options on the home page and in its builder. The client found it; the developer and every review agent missed it because their briefs listed only the three hot dog products.
+- Before changing a product, list every product and page that contains it: meal deals and combos (`products/deals.js` components), home page popular deals and category covers, menu cards, pairings, basket and WhatsApp lines. Search the catalogue for its components and ids (e.g. `grep -n "dog-\|hot-dog" charcoal-demo/products/*.js`). Either apply the change to all of them or record why one is excluded and tell the client in the same report.
+- Every critic, QA and customer brief names those related products and pages explicitly and asks the agent to check the home page and the meal deals for consistency. Customer agents also browse from the home page, not only from direct product links.
+- "Kept for a separate review" is never a silent exclusion: it goes in the client report as an open item.

@@ -51,6 +51,10 @@ Claude için kalıcı proje talimatları. `AGENTS.md` tüm ajanlar için geçerl
 - Alt ajanlar yalnızca somut ihtiyaçta ve kullanıcının izniyle başlatılır. Her brief görevi, dosya kapsamını, kabul ölçütlerini ve British English + GBP kuralını açıkça içerir. Müşteri ajanları tasarım/uygulama bağlamı almadan, yalnızca site adresi ve senaryoyla çalışır.
 - Önemli kararlar ve test sonuçları `PROJECT_STATE.md` ve `TASKS.md` dosyalarına yazılır. İncelenmiş iş commit edilip Claude dalına push edilir.
 
+## Ürün değişikliğinin kapsamı (kullanıcı düzeltmesi, 29 Kasım 2026)
+
+- Bir ürün değiştirildiğinde onu içeren her yer aynı değişikliği alır: meal deal'ler, ana sayfa kartları, menü kartları, öneriler, sepet ve WhatsApp satırları. Hot dog değişikliği Deal 5'e uygulanmamıştı ve ne Claude ne ajanlar fark etti; kural `AGENTS.md` içinde. Ajan brief'lerinde ilgili ürünler ve ana sayfa açıkça yazılır.
+
 ## Önizleme
 
 - Codex önizlemesi `erhanburger-preview.netlify.app` (`burger-builder`) değiştirilmez. Kullanıcı Claude için ayrı Netlify sitesinden vazgeçti (26 Kasım 2026).

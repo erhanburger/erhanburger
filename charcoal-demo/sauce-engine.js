@@ -72,13 +72,15 @@ export function sauceLabel(layer) {
   return label.startsWith('BBQ') ? label : label.toLowerCase()
 }
 
-export function createSauceEngine({ stage, host, bottle, targets, onStatus, reducedMotion }) {
+// host: the element whose box defines the units; layer: where the canvas
+// lives (defaults to host), so it can sit above layers drawn in the host.
+export function createSauceEngine({ stage, host, layer = host, bottle, targets, onStatus, reducedMotion }) {
   const canvas = document.createElement('canvas')
   canvas.className = 'stage-sauce'
   const context = canvas.getContext('2d')
   const buffer = document.createElement('canvas')
   const bufferContext = buffer.getContext('2d')
-  host.append(canvas)
+  layer.append(canvas)
   let view = { ox: 0, oy: 0, s: 0, scale: 1 }
   let frame = 0
   let sauces = []
@@ -87,10 +89,11 @@ export function createSauceEngine({ stage, host, bottle, targets, onStatus, redu
   function measure() {
     const stageBox = stage.getBoundingClientRect()
     const hostBox = host.getBoundingClientRect()
+    const layerBox = layer.getBoundingClientRect()
     if (!stageBox.width || !hostBox.width) return
     const scale = Math.min(devicePixelRatio || 1, 2)
     Object.assign(canvas.style, {
-      left: stageBox.left - hostBox.left + 'px', top: stageBox.top - hostBox.top + 'px',
+      left: stageBox.left - layerBox.left + 'px', top: stageBox.top - layerBox.top + 'px',
       width: stageBox.width + 'px', height: stageBox.height + 'px',
     })
     for (const surface of [canvas, buffer]) {

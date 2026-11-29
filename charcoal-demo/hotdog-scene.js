@@ -153,7 +153,8 @@ function laneLayer(sauceKey, index) {
 // toppings (cheese, egg) are included unless removed ("No cheese").
 function wantedToppings(product, selection) {
   const base = product.hotdog.base ?? []
-  const cheese = (base.includes('cheese') && !selection.has('no-cheese') ? 1 : 0) + (selection.has('extra-cheese') ? 1 : 0)
+  const cheese = (base.includes('cheese') && !selection.has('no-cheese') ? 1 : 0) + (selection.has('cheese') ? 1 : 0) +
+    (selection.has('extra-cheese') ? 1 : 0)
   const eggs = (base.includes('egg') ? 1 : 0) + (selection.has('egg') ? 1 : 0)
   return { cheese, eggs, halloumi: selection.has('halloumi'), onions: selection.has('fried-onions') }
 }
@@ -298,7 +299,33 @@ export const HotDogScene = (() => {
       status.textContent = 'Adding ' + toppingNames[added.asset] + '…'
       setTimeout(() => engine.paint(), longest + 20)
     }
+    showDrink()
     engine.reconcile({ delay: Math.max(60, longest - 120) })
+  }
+
+  // Meal deals: the chosen drink stands beside the chips; a new choice drops in.
+  let drink = null
+  function showDrink() {
+    if (!product.hotdog.meal) return
+    const choice = options.find(option => selection.has(option.id) && option.layerKeys?.some(key => key.startsWith('drink-')))
+    const src = choice ? choice.cutout ?? choice.image : null
+    if (drink?.dataset.choice === choice?.id) return
+    const old = drink
+    if (old) {
+      const run = animate(old, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-12%)' }], { duration: 200 })
+      if (run) run.finished.then(() => old.remove(), () => {})
+      else old.remove()
+    }
+    drink = null
+    if (!src) return
+    drink = document.createElement('img')
+    drink.className = 'hd-side hd-drink'
+    drink.alt = ''
+    drink.src = src
+    drink.dataset.choice = choice.id
+    drink.style.width = (choice.sceneWidth ? choice.sceneWidth * .36 : .12) * 100 + '%'
+    rig.append(drink)
+    drop(drink, 0)
   }
 
   function targets() {
@@ -323,11 +350,20 @@ export const HotDogScene = (() => {
     base = document.createElement('div')
     base.className = 'hd-plate'
     base.style.aspectRatio = String(1 / plate.aspect)
+    if (product.hotdog.meal) {
+      // The roll moves left and shrinks so the chips and the drink fit beside it.
+      stage.dataset.meal = 'true'
+      const chips = document.createElement('img')
+      chips.className = 'hd-side hd-chips'
+      chips.alt = ''
+      chips.src = product.hotdog.meal.chips
+      rig.append(chips)
+    }
     base.append(layer('ground', 0), layer('back', 1), layer('sausage-shadow', 3, 'hd-sausage'),
       layer('sausage', 3, 'hd-sausage'), layer('front-shadow', 9), layer('front', 10))
     rig.prepend(base)
     engine = createSauceEngine({
-      stage, host: rig, bottle: document.querySelector('#bottle'), targets, onStatus: setStatus, reducedMotion,
+      stage, host: base, layer: rig, bottle: document.querySelector('#bottle'), targets, onStatus: setStatus, reducedMotion,
     })
     engine.preload(Object.keys(sauceLanes))
     engine.measure()
@@ -339,6 +375,7 @@ export const HotDogScene = (() => {
       base.append(node)
       shown.set(item.id, { node, item, leaving: false })
     }
+    showDrink()
     engine.settle()
     new ResizeObserver(() => {
       engine.measure()

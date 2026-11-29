@@ -85,6 +85,23 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     node.className = 'art-hotdog'
     art.append(node)
     count++
+    if (product.hotdog.meal) {
+      // Meal deal: the same hot dog with its chips and the card's drink.
+      art.dataset.meal = 'true'
+      const chips = image(product.hotdog.meal.chips, eager, onError)
+      chips.className = 'art-hotdog-chips'
+      const drinkId = product.cardChoices?.[0]
+      const choice = product.optionGroups.flatMap(group => group.options).find(option => option.id === drinkId)
+      art.append(chips)
+      count++
+      if (choice) {
+        const can = image(choice.cutout ?? choice.image, eager, onError)
+        can.className = 'art-hotdog-drink'
+        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .3 : .1) * 100 + '%'
+        art.append(can)
+        count++
+      }
+    }
   } else if (product.art) {
     // Hand-placed cut-outs: positions are shares of the tile width.
     art.dataset.visual = 'art'

@@ -190,9 +190,16 @@ const hotDogToppings = {
 }
 const hotDogPreferences = group('preferences', 'Preferences', [preferences[4]])
 
+// The live menu's meal deals add a free Cheese choice to the toppings.
+const hotDogMealToppings = group('toppings', 'Toppings', [
+  option('cheese', 'Cheese', 0, { image: ingredientImage('cheese'), layerKeys: ['cheese'] }),
+  ...hotDogToppings.options,
+], 'photos')
+
 export const optionPolicies = {
   hotdog: [hotDogToppings, sauceGroup],
   'hotdog-cheese': [hotDogToppings, sauceGroup, hotDogPreferences],
+  'hotdog-meal': [mealDrink, hotDogMealToppings, sauceGroup],
   chips: [chipsSize, seasoning, sideSauces],
   nuggets: [nuggetCount, sideSauces],
   burger: toppingsGroups,
