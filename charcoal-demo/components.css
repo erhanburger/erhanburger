@@ -992,6 +992,15 @@ html.has-sheet { overflow: hidden; }
 .stage-photo.is-entering { animation: photo-in 280ms var(--ease-out) both; }
 @keyframes photo-in { from { opacity: 0; transform: scale(.975); } }
 .stage-sauce { position: absolute; z-index: 3; pointer-events: none; }
+/* On short phones the photo takes the room: a smaller title and a one-line
+   ticket tag leave the whole box visible at the largest size. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .builder[data-scene="photo"] .builder-title h1 { font-size: 1.3rem; }
+  .builder[data-scene="photo"] .builder-head { padding-block: 4px; }
+  .stage[data-visual="shish-photo"] .stage-ticket { top: 3px; max-width: calc(100% - var(--tap) - var(--s-5)); padding: 7px 6px 6px; font-size: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .stage[data-visual="shish-photo"] .rig { --tag-room: 16px; bottom: 1.5%; }
+  .stage[data-visual="shish-photo"] .stage-caption { top: 6px; right: 6px; }
+}
 .art[data-visual="shish-photo"] .art-rig { display: none; }
 .art .art-shish { left: 3%; top: 50%; width: 94%; transform: translateY(-50%); filter: none; }
 /* Seasoning has no layer of its own: a light sprinkle over the food. */

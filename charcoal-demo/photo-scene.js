@@ -272,6 +272,7 @@ export const PhotoScene = (() => {
     rig = document.querySelector('#rig')
     bottle = document.querySelector('#bottle')
     status = document.querySelector('#status')
+    document.querySelector('.builder')?.setAttribute('data-scene', 'photo')
     photo = profile.photo
     aspect = photo.height / photo.width
     options = list
