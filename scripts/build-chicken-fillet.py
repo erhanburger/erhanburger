@@ -16,7 +16,7 @@ pad = 80
 base = Image.new('RGBA', (src.width + 2 * pad, src.height + 2 * pad), (0, 0, 0, 0))
 base.alpha_composite(src, (pad, pad))
 bw, bh = base.size
-OW, OH = int(bw * 1.5), int(bh * 1.0)
+OW, OH = int(bw * 1.42), int(bh * 1.22)
 nx, ny = 8, 4
 # Destination grid (output space) -> source quads. Columns spread wider; edge
 # rows pushed in or out to make an uneven fillet outline.
@@ -24,7 +24,7 @@ def dst(ix, iy):
     x = ix / nx * OW
     y = iy / ny * OH
     if iy in (0, ny):
-        y += rnd.uniform(-18, 18)
+        y += rnd.uniform(-12, 12)
     if ix in (0, nx):
         x += rnd.uniform(-25, 25)
     return x, y
@@ -33,7 +33,7 @@ def srcpt(ix, iy):
     # One end fuller: the left third is stretched taller in the source sense.
     v = iy / ny
     sx = u * bw
-    sy = (v - .5) * (1 - .18 * u) + .5
+    sy = (v - .5) * (1 - .12 * u) + .5
     return sx, sy * bh
 mesh = []
 for iy in range(ny):

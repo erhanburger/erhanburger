@@ -65,7 +65,9 @@ export function surfacePoint(layer, width, progress) {
   if (layer.path === 'zigzag') {
     // A squeezed line along a long item (hot dog, shish): side to side with small waves.
     const along = -.42 + progress * .84;
-    const wave = Math.sin(progress * Math.PI * 9);
+    // A hand-squeezed line: uneven turns and swings (chips and hot dog meals).
+    const wave = Math.sin(progress * Math.PI * 9 + .6 * Math.sin(progress * 7.3 + (layer.positionY ?? 0) * 40)) *
+      (.75 + .25 * Math.sin(progress * 13.1 + (layer.positionY ?? 0) * 25));
     return {
       x: (layer.offset + along * layer.width) * width,
       y: (layer.y + (.07 + wave * .035) * layer.width) * width,

@@ -1498,3 +1498,5 @@ html.has-sheet { overflow: hidden; }
   .hero--food .hero-pass { aspect-ratio: 16 / 10; }
   .hero-cta { width: auto; justify-self: start; padding-inline: var(--s-7); }
 }
+.hero-facts { color: var(--ink-2); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.hero--food .hero-food--side { width: 42%; bottom: 15%; }

@@ -7,7 +7,7 @@ const componentPhotos = {
   beef: { asset: sharedAssets + 'beef.webp', width: .98, step: .125, offset: 0, motion: 'patty' },
   // Chicken and veggie patties stand a little proud of the bun so they read at a glance.
   // A crispy fillet, wider than the bun and uneven (scripts/build-chicken-fillet.py).
-  chicken: { asset: './assets/chicken/fillet.webp', width: 1.16, step: .19, offset: .01, motion: 'patty' },
+  chicken: { asset: './assets/chicken/fillet.webp', width: 1.12, step: .24, offset: .01, motion: 'patty' },
   veggie: photo('veggie', 1.0, .147, 'patty'),
   'dog-bottom': photo('roll-bottom', 1.08, .096, 'bread'),
   sausage: photo('sausage', .99, .058, 'patty'),
@@ -85,9 +85,13 @@ export function productProfile(product, burgerProfile) {
       // One chips bed for both portions, chips at the same size; the large
       // portion adds a second heap on top that drops in.
       add(accessories, { ...configured, key: 'chips-bed', motion: 'chips', width: 1.0, positionY: .04, offset: -.02 }, false);
-      add(accessories, { ...configured, key: 'chips-large-heap', motion: 'chips', width: .86, positionY: .15, offset: .08, restingAngle: 7 }, false);
+      // Large: more chips, not bigger ones. Heaps fill the tray's corners and
+      // raise the pile; each is the same photo at the bed's chip size.
+      add(accessories, { ...configured, key: 'chips-large-left', motion: 'chips', width: .62, positionY: .03, offset: -.27, restingAngle: -9 }, false);
+      add(accessories, { ...configured, key: 'chips-large-right', motion: 'chips', width: .62, positionY: .05, offset: .25, restingAngle: 8 }, false);
+      add(accessories, { ...configured, key: 'chips-large-heap', motion: 'chips', width: .86, positionY: .17, offset: .04, restingAngle: 6 }, false);
     } else if (key === 'chips') {
-      const width = meal ? .46 : 1.03;
+      const width = meal ? .56 : 1.03;
       add(accessories, { ...configured, motion: meal ? configured.motion : 'chips', width, positionY: 0, offset: meal ? .36 : 0 });
     } else if (key === 'nugget' && !meal) {
       if (!nuggets) add(accessories, tray);
