@@ -25,16 +25,16 @@ const plate = hotDogPlate
 // surface, as a share of the plate width) and its own way of being squeezed.
 // Creamy sauces are thicker and paler, thin sauces finer and glossier.
 const sauceLanes = {
-  ketchup: { depth: 0.033, pattern: 'zigzag', turns: 11, amp: 0.012, thickness: .0125 },
+  ketchup: { depth: 0.041, pattern: 'zigzag', turns: 11, amp: 0.012, thickness: .0125 },
   mustard: { depth: 0.01, pattern: 'wave', turns: 6, amp: 0.006, thickness: .0105 },
-  mayo: { depth: 0.046, pattern: 'zigzag', turns: 15, amp: 0.008, thickness: .0108 },
+  mayo: { depth: 0.033, pattern: 'zigzag', turns: 15, amp: 0.008, thickness: .0108 },
   'garlic-mayo': { depth: 0.019, pattern: 'zigzag', turns: 7, amp: 0.012, thickness: .0135 },
   // Burger sauce: one thick, pale peach bead straight along the sausage.
-  'burger-sauce': { depth: 0.04, pattern: 'line', turns: 3, amp: 0.002, thickness: .017,
+  'burger-sauce': { depth: 0.047, pattern: 'line', turns: 3, amp: 0.002, thickness: .014,
     colours: ['#9a5a3c', '#f0a982', '#ffe0cc'] },
   'bbq-sauce': { depth: 0.026, pattern: 'loops', turns: 8, amp: 0.009, thickness: .0105 },
   // Chilli: a fine, dark red, glossy line at the front, so it never hides in the others.
-  'chilli-sauce': { depth: 0.054, pattern: 'wave', turns: 9, amp: 0.004, thickness: .0082,
+  'chilli-sauce': { depth: 0.055, pattern: 'wave', turns: 9, amp: 0.004, thickness: .0098,
     colours: ['#4c0d06', '#a8190c', '#ff7a4a'] },
 }
 
@@ -170,9 +170,9 @@ function layoutToppings({ cheese, eggs, halloumi, onions }) {
   // be in a roll; side by side they would read as a pair of eyes.
   const slots = [[0], [-.13, .14]][eggs - 1] ?? []
   for (const [index, dx] of slots.entries()) {
-    items.push({ id: 'egg-' + index, asset: 'egg', dx, dy: index ? .012 : -.004, scale: eggs > 1 ? .86 : 1, z: 6 + index })
+    items.push({ id: 'egg-' + index, asset: 'egg', dx, dy: index ? .012 : -.004, scale: eggs > 1 ? .86 : 1, z: 7 + index })
   }
-  if (onions && plate.boxes['fried-onions']) items.push({ id: 'fried-onions', asset: 'fried-onions', dx: 0, scale: 1, z: 8 })
+  if (onions && plate.boxes['fried-onions']) items.push({ id: 'fried-onions', asset: 'fried-onions', dx: 0, scale: 1, z: 6 })
   return items
 }
 

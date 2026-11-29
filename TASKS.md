@@ -20,8 +20,10 @@
 - [x] Special Requests: ortak bileşen, ürün sayfası, sepet, WhatsApp, kalıcılık, düzenleme.
 - [x] Hot dog sahnesi: katmanlı roll ve sosis, peynir, ekstra peynir, yumurta, halloumi, şeritli soslar, menü kartları.
 - [x] Hot dog seçenekleri: yalnızca Extra cheese, Egg, Halloumi × 2.
-- [ ] Bağımsız görsel eleştiri ve müşteri/QA sonuçlarına göre en fazla üç iyileştirme turu.
-- [ ] Kullanıcıdan: Fried onions fiyatı ve ChatGPT görseli; yumurtanın dükkândaki sunumu.
+- [x] Üç iyileştirme turu (eleştirmen 5,75/10, RED; ayrıntı PROJECT_STATE.md).
+- [x] Fried onions ücretsiz, gerçek fotoğraftan; yumurta sunumu onaylandı.
+- [ ] Kullanıcı soğan görselini değerlendirecek; beğenmezse ChatGPT görseli (tarif HOTDOG_SPEC.md).
+- [ ] Fotogerçekçilik için: bu açıdan gerçek hot dog fotoğrafları (son aşama).
 
 ## Sonraki adımlar
 
