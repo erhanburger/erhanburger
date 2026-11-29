@@ -16,19 +16,21 @@ import { createMealSides } from './meal-sides.js'
 // pattern and size give each sauce its own character.
 const sauceLines = {
   ketchup: { row: 'front', lift: .78, turns: 5, amp: .006, thickness: 0.0131 },
-  mayo: { row: 'back', lift: .8, turns: 4, amp: .005, thickness: 0.0131 },
+  mayo: { row: 'back', lift: .84, turns: 4, amp: .005, thickness: 0.0131 },
   'garlic-mayo': { row: 'front', lift: .5, turns: 3, amp: .008, thickness: 0.0156,
     colours: ['#8c7d58', '#eadcae', '#fffbe8'] },
-  'burger-sauce': { row: 'back', lift: .52, turns: 2, amp: .003, thickness: 0.0163,
+  'burger-sauce': { row: 'back', lift: .3, turns: 2, amp: .003, thickness: 0.0163,
     colours: ['#9a5a3c', '#f0a982', '#ffe0cc'] },
-  'bbq-sauce': { row: 'middle', lift: .75, turns: 6, amp: .006, thickness: 0.0119 },
+  // On 6 pieces there is no middle row: BBQ then rides between mayo and burger sauce.
+  'bbq-sauce': { row: 'middle', lift: .75, alt: { row: 'back', lift: .5 }, turns: 6, amp: .006, thickness: 0.0119 },
   mustard: { row: 'back', lift: .95, turns: 5, amp: .004, thickness: 0.0106 },
-  'chilli-sauce': { row: 'back', lift: .32, turns: 7, amp: .003, thickness: 0.0106,
+  'chilli-sauce': { row: 'back', lift: .1, turns: 7, amp: .003, thickness: 0.0106,
     colours: ['#4c0d06', '#a8190c', '#ff7a4a'] },
 }
 
 function laneLayer(sauceKey, index, layout) {
-  const line = sauceLines[sauceKey] ?? sauceLines.ketchup
+  const base = sauceLines[sauceKey] ?? sauceLines.ketchup
+  const line = base.alt && !layout.some(n => n.row === base.row) ? { ...base, ...base.alt } : base
   const [from, to] = portionSpan(layout)
   const start = from + (index % 3) * .012
   const end = to - ((index + 1) % 3) * .012

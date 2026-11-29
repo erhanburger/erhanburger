@@ -63,7 +63,7 @@ export function surfaceAt(layout, row, lift, x) {
 
 export function portionSpan(layout) {
   const xs = layout.map(n => n.x)
-  return [Math.min(...xs) - nuggetWidth * .32, Math.max(...xs) + nuggetWidth * .32]
+  return [Math.min(...xs) - nuggetWidth * .22, Math.max(...xs) + nuggetWidth * .22]
 }
 
 // Positioned <img> nodes for a plate box (used by cards and the scene).

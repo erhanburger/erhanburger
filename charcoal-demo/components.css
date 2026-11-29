@@ -1106,6 +1106,9 @@ html.has-sheet { overflow: hidden; }
   -webkit-mask: radial-gradient(closest-side, #000 50%, transparent);
   mask: radial-gradient(closest-side, #000 50%, transparent);
 }
+/* Deal 4: salt and vinegar go on the chips, so they land on the chips' tray. */
+.stage[data-visual="nuggets"][data-meal="true"][data-choices~="salt"] .rig::after,
+.stage[data-visual="nuggets"][data-meal="true"][data-choices~="vinegar"] .rig::before { left: 62%; bottom: 3%; width: 27%; aspect-ratio: 2.2; }
 .stage-notes {
   position: absolute;
   z-index: 60;
