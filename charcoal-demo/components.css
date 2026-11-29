@@ -1571,3 +1571,36 @@ html.has-sheet { overflow: hidden; }
   .hero--food .hero-title { font-size: 1.9rem; }
   .hero-cta { min-height: var(--tap); }
 }
+
+/* Brand review round 1 (independent design panel). */
+/* Footer: white wordmark and phone number, light grey copy on black. */
+.footer { color: #fff; }
+.footer-word { color: #fff; }
+.footer p:not(.footer-word) { color: #bdbdbd; }
+.footer a { color: #fff; }
+/* Fills that sit on dark grounds keep white text. */
+.surface-dark .skip-link, .surface-dark .tag { --on-dark: #ffffff; }
+.surface-dark .tag { background: var(--brand-black); color: #fff; }
+.skip-link { background: var(--brand-black); color: #fff; }
+/* Red text on black uses the lighter red (AA). */
+.surface-dark .step-no, .surface-dark .menu-group-no, .surface-dark .category-no { color: var(--red-on-dark); }
+.surface-dark .category-link[aria-current] { background: #fff; color: var(--brand-black); box-shadow: inset 4px 0 0 var(--red-on-dark); }
+.surface-dark .category-link[aria-current] .category-count, .surface-dark .category-link[aria-current] .category-no { color: var(--brand-red); }
+@media (min-width: 900px) {
+  .surface-dark .category-link[aria-current] { background: #262626; color: #fff; }
+  .surface-dark .category-link[aria-current] .category-count, .surface-dark .category-link[aria-current] .category-no { color: var(--red-on-dark); }
+}
+/* Edges: chips, tabs, the search field and small buttons get a visible
+   boundary on black (3:1 or better). */
+.surface-dark .group-tab, .surface-dark .pill, .surface-dark .category-link, .surface-dark .back-link,
+.surface-dark .order-basket, .surface-dark .search input, .surface-dark .request-field textarea { border-color: #6e6e6e; }
+.surface-dark .group-tab:not([aria-current="true"]), .surface-dark .pill:not([aria-pressed="true"]) { background: #222; }
+/* The basket sheet is white like the cards. */
+.basket-dialog { --paper: #ffffff; --paper-2: #f2f2f2; background: #fff; }
+/* The food frames: a dark rail instead of the old grey lid. */
+.pass-rail { background: linear-gradient(#2b2b2b, #3a3a3a 45%, #1a1a1a); border-bottom-color: var(--brand-red); }
+/* Logo tile: black on the red bar. */
+.appbar .brand-mark rect { fill: var(--brand-black); }
+/* Product pages carry the brand red at the top. */
+.page-builder .builder { border-top: 4px solid var(--brand-red); }
+.menu-ticket { background: #fff; border-color: var(--brand-red); }
