@@ -412,6 +412,8 @@ function addToBasket() {
     options: choiceSummary(product, choices.map(option => option.id)),
     request: request.value,
   })
+  // The note belongs to the line just added; the next one starts empty.
+  request.value = ''
   phase = 'added'
   builder.classList.add('is-added')
   setStageLabel('Ready · on your ticket', 'ready')

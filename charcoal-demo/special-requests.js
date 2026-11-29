@@ -47,12 +47,13 @@ export function createRequestField({ value = '', compact = false } = {}) {
   help.textContent = 'Special requests are subject to availability and may incur an additional charge.'
   const count = document.createElement('span')
   count.className = 'request-count'
-  count.setAttribute('aria-hidden', 'true')
+  count.setAttribute('aria-live', 'polite')
   input.setAttribute('aria-describedby', help.id)
   const refreshCount = () => {
     const used = cleanRequest(input.value).length
-    count.textContent = used ? used + ' / ' + requestLimit : ''
-    count.classList.toggle('is-full', used >= requestLimit)
+    const full = used >= requestLimit
+    count.textContent = full ? requestLimit + ' characters maximum' : used ? used + ' / ' + requestLimit : ''
+    count.classList.toggle('is-full', full)
   }
   input.addEventListener('input', refreshCount)
   // Enter finishes the note on phones instead of adding a line break.
