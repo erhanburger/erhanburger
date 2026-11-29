@@ -174,6 +174,7 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
   const nameField = $('#order-name')
   const send = $('#order-whatsapp')
   try { nameField.value = localStorage.getItem('erhan_order_name') ?? '' } catch {}
+  try { note.value = localStorage.getItem('erhan_order_note') ?? '' } catch {}
   const status = $('#basket-status')
   const keepBrowsing = $('#keep-browsing')
   const callLink = $('#call-link')
@@ -421,7 +422,10 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
   send.addEventListener('click', orderViaWhatsApp)
   send.addEventListener('pointerdown', refreshOrderLink)
   send.addEventListener('focus', refreshOrderLink)
-  note.addEventListener('input', reprint)
+  note.addEventListener('input', () => {
+    try { localStorage.setItem('erhan_order_note', note.value) } catch {}
+    reprint()
+  })
   nameField.addEventListener('input', () => {
     try { localStorage.setItem('erhan_order_name', nameField.value.trim()) } catch {}
     reprint()
@@ -433,6 +437,7 @@ export function createBasketUI({ dialog, countNode, keepBrowsingHref, onKeepBrow
     basket = []
     saveBasket(basket)
     note.value = ''
+    try { localStorage.removeItem('erhan_order_note') } catch {}
     showSentCheck(false)
     const message = 'Thank you. We will confirm your order and collection time on WhatsApp.'
     confirmation = make('div', 'basket-confirmation')

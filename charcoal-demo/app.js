@@ -311,6 +311,12 @@ function getSceneSelection() {
 }
 
 function updatePriceAndControls() {
+  // A required group's red dot goes once it has its choice.
+  for (const group of groups) {
+    if (!isRequired(group)) continue
+    const done = group.options.filter(option => selected.has(option.id)).length >= group.min
+    $('#tab-' + group.id)?.querySelector('.required-dot')?.toggleAttribute('hidden', done)
+  }
   for (const [id, button] of controls) {
     button.setAttribute('aria-pressed', String(Boolean(optionsById.get(id).locked) || selected.has(id)))
   }
