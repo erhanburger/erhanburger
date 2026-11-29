@@ -9,17 +9,19 @@
 export const plateAspect = .42
 export const trayAsset = './assets/props/tray.webp'
 export const nuggetAsset = './assets/menu/nugget.webp'
+// Five shapes made from the photo (scripts/build-nugget-assets.py).
+export const nuggetVariant = n => './assets/nuggets/nugget-' + (n.variant + 1) + '.webp'
 export const nuggetWidth = .23
 export const nuggetAspect = 267 / 359
 
 // Each nugget is turned, mirrored and toned a little differently so the one
 // photograph does not read as copies.
 const looks = [
-  { rot: -9, flip: false, scale: 1.02, tone: 1.0 }, { rot: 7, flip: true, scale: .97, tone: .96 },
-  { rot: -3, flip: false, scale: 1.0, tone: 1.04 }, { rot: 12, flip: true, scale: 1.03, tone: .98 },
-  { rot: -14, flip: false, scale: .96, tone: 1.02 }, { rot: 4, flip: true, scale: 1.01, tone: .95 },
-  { rot: -6, flip: true, scale: .98, tone: 1.03 }, { rot: 15, flip: false, scale: 1.0, tone: .97 },
-  { rot: -11, flip: true, scale: 1.02, tone: 1.01 },
+  { variant: 0, rot: -11, flip: false, scale: 1.04, tone: 1.0 }, { variant: 1, rot: 9, flip: true, scale: .94, tone: .95 },
+  { variant: 2, rot: -4, flip: false, scale: 1.0, tone: 1.05 }, { variant: 3, rot: 16, flip: true, scale: 1.07, tone: .97 },
+  { variant: 4, rot: -18, flip: false, scale: .93, tone: 1.02 }, { variant: 2, rot: 24, flip: true, scale: 1.02, tone: .94 },
+  { variant: 1, rot: -8, flip: false, scale: .97, tone: 1.04 }, { variant: 4, rot: 13, flip: true, scale: 1.05, tone: .98 },
+  { variant: 3, rot: -15, flip: false, scale: .95, tone: 1.01 },
 ]
 
 const six = [
@@ -28,7 +30,7 @@ const six = [
 ]
 const nine = [
   [.3, .205], [.515, .215], [.715, .2],
-  [.27, .05], [.5, .04], [.74, .055],
+  [.27, .062], [.5, .058], [.735, .066],
   [.235, .13], [.47, .135], [.7, .125],
 ]
 
@@ -40,6 +42,13 @@ export function nuggetLayout(count) {
 // Height of the portion's surface along a line of sauce riding on `row`,
 // `lift` of the way up the nuggets (0 = their foot, 1 = their crown). Over a
 // gap the line sags towards the tray, as squeezed sauce does.
+// Whether a line riding on `row` is over a nugget at x (else it breaks off).
+export function onNugget(layout, row, x) {
+  const rider = layout.filter(n => n.row === row)
+  const list = rider.length ? rider : layout.filter(n => n.row === 'back')
+  return list.some(n => Math.abs(x - n.x) < nuggetWidth * n.scale * .5)
+}
+
 export function surfaceAt(layout, row, lift, x) {
   const rider = layout.filter(n => n.row === row)
   const list = rider.length ? rider : layout.filter(n => n.row === 'back')
@@ -67,6 +76,7 @@ export function placeNugget(node, nugget) {
     left: (nugget.x - w / 2) * 100 + '%', bottom: nugget.y / plateAspect * 100 + '%', width: w * 100 + '%',
     zIndex: String(Math.round(40 - nugget.y * 100)),
     rotate: nugget.rot + 'deg', scale: nugget.flip ? '-1 1' : '',
-    filter: `brightness(${nugget.tone}) drop-shadow(0 3px 3px rgb(17 9 5 / .5))`,
+    // A tight contact shadow and a softer one, so each piece sits on the tray.
+    filter: `brightness(${nugget.tone}) drop-shadow(0 2px 1.5px rgb(30 14 4 / .75)) drop-shadow(0 6px 6px rgb(20 10 4 / .35))`,
   })
 }

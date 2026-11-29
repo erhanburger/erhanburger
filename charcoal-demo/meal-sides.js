@@ -8,9 +8,23 @@
 // - A new drink choice drops in; the previous one lifts away.
 const placeholder = './assets/props/drink-placeholder.webp'
 
-export function createMealSides({ rig, options, chips, animate, drop }) {
+export function createMealSides({ rig, options, chips, chipsTray = false, drinkScale: sizeOf = .36, animate, drop }) {
+  // Soft contact shadows on the board under the chips and the drink.
+  for (const kind of ['chips', 'drink']) {
+    const shadow = document.createElement('span')
+    shadow.className = 'meal-contact meal-contact--' + kind
+    rig.append(shadow)
+  }
+  if (chipsTray) {
+    // The chips on the same tray as the Chips product, not loose on the board.
+    const tray = document.createElement('img')
+    tray.className = 'meal-side meal-chips-tray'
+    tray.alt = ''
+    tray.src = './assets/props/tray.webp'
+    rig.append(tray)
+  }
   const chipsNode = document.createElement('img')
-  chipsNode.className = 'meal-side meal-chips'
+  chipsNode.className = 'meal-side meal-chips' + (chipsTray ? ' on-tray' : '')
   chipsNode.alt = ''
   chipsNode.src = chips
   rig.append(chipsNode)
@@ -31,7 +45,7 @@ export function createMealSides({ rig, options, chips, animate, drop }) {
     drink.alt = ''
     drink.src = choice ? choice.cutout ?? choice.image : placeholder
     drink.dataset.drink = id
-    drink.style.width = (choice?.sceneWidth ? choice.sceneWidth * .36 : .15) * 100 + '%'
+    drink.style.width = (choice?.sceneWidth ? choice.sceneWidth * sizeOf : .19) * 100 + '%'
     rig.append(drink)
     if (choice && old) drop(drink, 0)
   }

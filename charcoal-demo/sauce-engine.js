@@ -33,6 +33,17 @@ export function paintGlossyTrail(context, layer, progress, alpha, width) {
     const swell = 1 + .13 * Math.sin(t * 23 + layer.phase) + .07 * Math.sin(t * 61 + layer.phase * 2)
     points.push({ x: p.x, y: -p.y, w: layer.thickness * width * ends * swell, t })
   }
+  // Where a line breaks off, its ends round off and thin like a real bead.
+  if (layer.visible) {
+    for (let index = 0; index < points.length; index++) {
+      let gap = 99
+      for (let k = 1; k < 14 && gap === 99; k++) {
+        if (points[index - k] && !points[index - k].on) gap = k
+        else if (points[index + k] && !points[index + k].on) gap = k
+      }
+      if (gap < 14) points[index].w *= .45 + .55 * gap / 14
+    }
+  }
   const [edge, body, light] = layer.sauce.colours
   const pass = (colour, scale, opacity, dx = 0, dy = 0, keep = () => true) => {
     context.strokeStyle = colour
@@ -85,7 +96,18 @@ export function paintBead(context, layer, progress, alpha, width) {
     const ends = Math.min(1, .2 + b.t * 16, .2 + (progress - b.t) * 22) ** .8
     const swell = 1 + .16 * Math.sin(b.t * 31 + layer.phase) + .08 * Math.sin(b.t * 97 + layer.phase * 3)
     b.w = layer.thickness * width * ends * swell * (1 + .55 * bend)
-    b.on = layer.gaps ? Math.sin(b.t * Math.PI * 2 * layer.turns * 2 + layer.phase) > -.25 : true
+    b.on = layer.visible ? layer.visible(b.t) : layer.gaps ? Math.sin(b.t * Math.PI * 2 * layer.turns * 2 + layer.phase) > -.25 : true
+  }
+  // Where a line breaks off, its ends round off and thin like a real bead.
+  if (layer.visible) {
+    for (let index = 0; index < points.length; index++) {
+      let gap = 99
+      for (let k = 1; k < 14 && gap === 99; k++) {
+        if (points[index - k] && !points[index - k].on) gap = k
+        else if (points[index + k] && !points[index + k].on) gap = k
+      }
+      if (gap < 14) points[index].w *= .45 + .55 * gap / 14
+    }
   }
   const [edge, body, light] = layer.sauce.colours
   const pass = (colour, scale, opacity, dx = 0, dy = 0, keep = () => true) => {

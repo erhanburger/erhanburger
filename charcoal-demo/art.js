@@ -9,7 +9,7 @@
 import { productProfile } from './product-profiles.js'
 import { burgerProfile } from './burger-layers.js'
 import { createDefaultSelections } from './catalog.js'
-import { nuggetLayout, placeNugget, plateAspect, trayAsset, nuggetAsset } from './nugget-layout.js'
+import { nuggetLayout, placeNugget, plateAspect, trayAsset, nuggetVariant } from './nugget-layout.js'
 // Lazy pictures still arrive even if the page is never scrolled (for example a
 // full-page capture or a preview that cannot detect scrolling).
 let sweepScheduled = false
@@ -91,7 +91,7 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     plate.append(tray)
     count++
     for (const nugget of nuggetLayout(6)) {
-      const node = image(nuggetAsset, eager, onError)
+      const node = image(nuggetVariant(nugget), eager, onError)
       node.className = 'ng-nugget'
       placeNugget(node, nugget)
       plate.append(node)

@@ -150,8 +150,8 @@ const chipsSize = { ...group('size', 'Size', [
   option('chips-large', 'Make it large', 100, { image: './assets/menu/chips.webp', layerKeys: ['chips-large', 'chips-large-heap'] }),
 ], 'photos', 1, 1), defaultOptionIds: ['chips-regular'], hideInSummary: ['chips-regular'] }
 const nuggetCount = { ...group('pieces', 'Pieces', [
-  option('nuggets-6', '6 pieces', 0, { image: './assets/menu/nugget.webp' }),
-  option('nuggets-9', '9 pieces', 100, { image: './assets/menu/nugget.webp', layerKeys: ['nuggets-extra-0', 'nuggets-extra-1', 'nuggets-extra-2'] }),
+  option('nuggets-6', '6 pieces', 0, { image: './assets/nuggets/tile-6.webp' }),
+  option('nuggets-9', '9 pieces', 100, { image: './assets/nuggets/tile-9.webp', layerKeys: ['nuggets-extra-0', 'nuggets-extra-1', 'nuggets-extra-2'] }),
 ], 'photos', 1, 1), defaultOptionIds: ['nuggets-6'] }
 
 // Chicken shish (client decisions, 27 November 2026): the standard salad is

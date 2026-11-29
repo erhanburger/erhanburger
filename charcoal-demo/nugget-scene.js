@@ -7,7 +7,7 @@
 // State-driven like the other scenes: the selection decides the picture;
 // animations (nuggets dropping in or lifting out, bottles squeezing) are only
 // the way there and can be interrupted at any point.
-import { nuggetLayout, placeNugget, surfaceAt, portionSpan, plateAspect, trayAsset, nuggetAsset } from './nugget-layout.js'
+import { nuggetLayout, placeNugget, surfaceAt, onNugget, portionSpan, plateAspect, trayAsset, nuggetVariant } from './nugget-layout.js'
 import { sauceProfiles } from './sauce-motion.js'
 import { createSauceEngine, paintBead } from './sauce-engine.js'
 import { createMealSides } from './meal-sides.js'
@@ -45,6 +45,9 @@ function laneLayer(sauceKey, index, layout) {
   }
   const profile = sauceProfiles[sauceKey]
   return {
+    // Squeezed across a gap the sauce does not hang in the air: the line
+    // breaks off at a nugget's edge and starts again on the next.
+    visible: t => onNugget(layout, line.row, start + (end - start) * t),
     key: sauceKey, point, samples: 260, phase, turns: line.turns,
     y: height((start + end) / 2), width: end - start, thickness: line.thickness,
     sauce: { ...profile, colours: line.colours ?? profile.colours, body: profile.body * 1.5 },
@@ -83,14 +86,15 @@ export const NuggetScene = (() => {
 
   // A nugget falls a short way onto the tray, settles with a small bounce.
   function drop(node, delay = 0) {
+    // Solid from the first frame: it falls in from just above, never a ghost.
     const run = animate(node, [
-      { translate: '0 -60%', opacity: 0, offset: 0 },
-      { opacity: 1, offset: .3 },
-      { translate: '0 4%', offset: .72 },
+      { translate: '0 -42%', opacity: 0, offset: 0 },
+      { opacity: 1, offset: .08 },
+      { translate: '0 3%', offset: .72 },
       { translate: '0 0', opacity: 1, offset: 1 },
-    ], { duration: 420, delay, easing: 'cubic-bezier(.3, 0, .5, 1)' })
+    ], { duration: 380, delay, easing: 'cubic-bezier(.4, 0, .6, 1)' })
     run?.finished.then(() => run.cancel(), () => {})
-    return 420 + delay
+    return 380 + delay
   }
 
   function wantedCount() {
@@ -138,7 +142,7 @@ export const NuggetScene = (() => {
       node = document.createElement('img')
       node.className = 'ng-nugget'
       node.alt = ''
-      node.src = nuggetAsset
+      node.src = nuggetVariant(nugget)
       placeNugget(node, nugget)
       plate.append(node)
       shown.set(nugget.id, node)
@@ -197,7 +201,7 @@ export const NuggetScene = (() => {
     rig.prepend(plate)
     if (product.nuggets.meal) {
       stage.dataset.meal = 'true'
-      sides = createMealSides({ rig, options, chips: product.nuggets.meal.chips, animate, drop: node => drop(node) })
+      sides = createMealSides({ rig, options, chips: product.nuggets.meal.chips, chipsTray: true, drinkScale: .42, animate, drop: node => drop(node) })
       sides.update(selection)
     }
     count = wantedCount()
