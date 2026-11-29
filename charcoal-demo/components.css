@@ -1106,6 +1106,11 @@ html.has-sheet { overflow: hidden; }
   -webkit-mask: radial-gradient(closest-side, #000 50%, transparent);
   mask: radial-gradient(closest-side, #000 50%, transparent);
 }
+/* Meal deals: salt and vinegar go on the chips. */
+.stage[data-visual="meal"][data-choices~="salt"] .rig::after,
+.stage[data-visual="meal"][data-choices~="vinegar"] .rig::before { left: 58%; bottom: 0; width: 34%; aspect-ratio: 2; }
+.stage[data-visual="hotdog"][data-meal="true"][data-choices~="salt"] .rig::after,
+.stage[data-visual="hotdog"][data-meal="true"][data-choices~="vinegar"] .rig::before { left: 56%; bottom: 1%; width: 32%; aspect-ratio: 2; }
 /* Deal 4: salt and vinegar go on the chips, so they land on the chips' tray. */
 .stage[data-visual="nuggets"][data-meal="true"][data-choices~="salt"] .rig::after,
 .stage[data-visual="nuggets"][data-meal="true"][data-choices~="vinegar"] .rig::before { left: 62%; bottom: 3%; width: 27%; aspect-ratio: 2.2; }

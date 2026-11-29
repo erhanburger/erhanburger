@@ -99,8 +99,10 @@ function laneLayer(sauceKey, index) {
 // toppings (cheese, egg) are included unless removed ("No cheese").
 function wantedToppings(product, selection) {
   const base = product.hotdog.base ?? []
-  const cheese = (base.includes('cheese') && !selection.has('no-cheese') ? 1 : 0) + (selection.has('cheese') ? 1 : 0) +
-    (selection.has('extra-cheese') ? 1 : 0)
+  // The hot dog meal's free cheese is two slices (client, 29 November 2026).
+  const mealCheese = selection.has('cheese') ? (product.hotdog.meal ? 2 : 1) : 0
+  const cheese = Math.min(2, (base.includes('cheese') && !selection.has('no-cheese') ? 1 : 0) + mealCheese +
+    (selection.has('extra-cheese') ? 1 : 0))
   const eggs = (base.includes('egg') ? 1 : 0) + (selection.has('egg') ? 1 : 0)
   return { cheese, eggs, halloumi: selection.has('halloumi'), onions: selection.has('fried-onions') }
 }
