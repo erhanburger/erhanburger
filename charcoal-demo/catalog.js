@@ -179,13 +179,12 @@ const shishCooked = group('cooked', 'Cooked with your chicken', [
 
 // Hot dogs (client brief, 29 November 2026): only toppings that belong on a
 // hot dog. Salad items, Plain and the vegetable preferences are not offered;
-// anything else can go in the special request. Fried onions are ready in the
-// scene but are not offered until the shop confirms their price.
-const friedOnionsPriceConfirmed = false
+// anything else can go in the special request. Fried onions are free (client,
+// 29 November 2026).
 const hotDogToppings = {
   ...group('toppings', 'Toppings', [
     extras[0], extras[2],
-    ...(friedOnionsPriceConfirmed ? [option('fried-onions', 'Fried onions', 0, { layerKeys: ['fried-onions'] })] : []),
+    option('fried-onions', 'Fried onions', 0, { image: './assets/hotdog/fried-onions-tile.webp', layerKeys: ['fried-onions'] }),
     extras[1],
   ], 'photos'),
 }

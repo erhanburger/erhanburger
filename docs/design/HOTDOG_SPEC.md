@@ -43,14 +43,16 @@ Salt and vinegar stay in the Sauces group (the live menu offers them on every it
 
 - Toppings: Extra cheese (+£0.30), Egg (+£0.60), Halloumi × 2 (+£2.00). Prices unchanged from the live menu.
 - Removed for hot dogs only: Lettuce, Pickle (gherkin), Tomato, Cucumber, Onion (raw), All salad; and Plain, No Veggie, No onion, No pepper, which only applied to salad and vegetables. "No cheese" stays for the two cheese variants.
-- **Fried onions**: built into the scene, but not offered (`friedOnionsPriceConfirmed = false` in `catalog.js`) until the client confirms the price. The live menu has no fried onions.
+- **Fried onions**: free (client decision, 29 November 2026). The client wants to see our image first; if they do not like it, a ChatGPT image replaces it (request below).
 
-## Fried onions: why there is no image yet, and what to ask ChatGPT for
+## Fried onions: method, failed attempts and the ChatGPT fallback
 
-Two attempts failed and must not be repeated:
+Used: four cooked white onion strips that lie alone on the client's griddle photo, cut out (glare holes filled from neighbouring colour), taken to fried golden-amber and heaped along the sausage (`assets/source/hotdog/onion-piece-*.png`). The texture is real onion, so it reads as food.
 
-1. Procedural strands drawn with Pillow (lines, arcs, shading, grain): they read as noodles or worms, not cooked onion.
-2. Cutting onion strips from the client's griddle photo: the onions touch chicken and peppers; colour keying gives broken, noisy masks (the same failure as the rejected shish collage).
+Failed attempts, not to be repeated:
+
+1. Procedural strands drawn with Pillow, three variants (outlined arcs, long thin strands, curled wide strands): they read as noodles, worms, hay or wood shavings, never cooked onion.
+2. Keying every onion in the griddle photo: most touch chicken and peppers and come out broken. Only isolated strips work.
 
 Request for ChatGPT (one image):
 

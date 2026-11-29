@@ -95,7 +95,7 @@ sausage_plate = place(sausage, SX, SY)
 sausage_shadow = Image.alpha_composite(shadow_of(sausage_plate, 18, .7, dy=8, spread=8), shadow_of(sausage_plate, 5, .75, dy=5, spread=2))
 
 # ---------- Bun: near half (outer crust facing the camera) ----------
-front = ImageOps.flip(scaled(roll_top, S * 1.01, S * .78))
+front = ImageOps.flip(scaled(roll_top, S * 1.01, S * .64))
 # Light comes from above: the lip is lit, the underside falls into shadow.
 front = shade(front, 1.06, .58, power=1.15)
 fm = Image.new('L', front.size, 0)
@@ -135,10 +135,18 @@ front_shadow = shadow_of(front_plate, 7, .8, dy=-7)   # the near wall shades the
 whole = Image.alpha_composite(back, front_plate)
 ground = blank()
 gm = Image.new('L', (W, H), 0)
-ImageDraw.Draw(gm).ellipse([BX + 40, H - 96, W - BX - 40, H - 30], fill=255)
+ImageDraw.Draw(gm).ellipse([BX + 40, FY + 120, W - BX - 40, FY + 240], fill=255)
 gm = gm.filter(ImageFilter.GaussianBlur(22))
 ground = Image.new('RGBA', (W, H), (10, 5, 2, 0))
 ground.putalpha(gm.point(lambda v: v * .8))
+# A tight, dark contact shadow where the roll touches the board.
+FRONT_BOTTOM = FY + front.height
+cm2 = Image.new('L', (W, H), 0)
+ImageDraw.Draw(cm2).ellipse([BX + 70, FRONT_BOTTOM - 16, W - BX - 70, FRONT_BOTTOM + 12], fill=255)
+cm2 = cm2.filter(ImageFilter.GaussianBlur(7))
+contact = Image.new('RGBA', (W, H), (6, 3, 1, 0))
+contact.putalpha(cm2.point(lambda v: v * .92))
+ground = Image.alpha_composite(ground, contact)
 
 
 # ---------- Sausage geometry used to lay toppings along it ----------
@@ -178,7 +186,7 @@ def cheese_strip(width, seed, x_shift=0, lift=0, cover=.5):
     tex = tex.resize((round(width * k), round(SAUSAGE_H * 1.3 * k)), Image.BICUBIC)
     mask = Image.new('L', tex.size, 0)
     d = ImageDraw.Draw(mask)
-    drips = [(rnd.uniform(.12, .88), rnd.uniform(14, 26), rnd.uniform(12, 34)) for _ in range(9)]
+    drips = [(rnd.uniform(.12, .88), rnd.uniform(10, 30), rnd.choice([rnd.uniform(6, 16), rnd.uniform(18, 42)])) for _ in range(10)]
     top0 = None
     poly_top, poly_bot = [], []
     n = 120
@@ -190,7 +198,7 @@ def cheese_strip(width, seed, x_shift=0, lift=0, cover=.5):
         end = min(1, u / .05, (1 - u) / .05) ** .6
         base = SAUSAGE_H * cover * (.85 + .15 * math.sin(u * 11 + seed)) * end
         drip = sum(length * math.exp(-((u - c) * width / w) ** 2 * 2.2) for c, w, length in drips)
-        corner = min(1, u / .07, (1 - u) / .07) ** .5
+        corner = min(1, u / .12, (1 - u) / .12) ** .7
         wobble = 2.2 * math.sin(u * 23 + seed) + 1.4 * math.sin(u * 57 + seed * 2)
         poly_top.append((u * width * k, (top - top0 + 6 + (1 - corner) * 26 + wobble) * k))
         t_off = top - top0 + 6 + (1 - corner) * 26
@@ -214,7 +222,11 @@ def cheese_strip(width, seed, x_shift=0, lift=0, cover=.5):
     a[..., 0] *= 1 - rim * .08
     a[..., 1] *= 1 - rim * .28
     a[..., 2] *= 1 - rim * .5
-    a[..., 3] = m * .97
+    # Thin melted edges let the sausage show through a little.
+    a[..., 3] = m * (.97 - .3 * rim)
+    # A broad soft sheen along the crown.
+    sheen = np.exp(-((yy - .2) / .08) ** 2)[:, :] * .22
+    a[..., :3] += sheen[..., None] * np.clip(inner, 0, 1)[..., None]
     c = img(a).resize((round(width), round(h / k)), Image.LANCZOS)
     c = ImageEnhance.Color(c).enhance(.86)
     return place(c, x0, top0 - 6)
@@ -227,9 +239,30 @@ def soft_shadow(plate, blur=6, opacity=.6, dy=5):
 # ---------- Egg: one fried egg laid over the sausage ----------
 egg_src = load('egg.webp')
 def egg_layer(cx, width):
-    e = egg_src.resize((round(width), round(egg_src.height * width / egg_src.width * .78)), Image.LANCZOS)
-    e = shade(e, 1.04, .86)
-    y = sausage_top(cx) - e.height * .42
+    """The fried egg seen from the hot dog's camera (front, about 30° above): a
+    squashed oval whose front edge drapes down over the sausage."""
+    e = egg_src.resize((round(width), round(egg_src.height * width / egg_src.width * .62)), Image.LANCZOS)
+    a = np.asarray(e).astype(np.float32)
+    h, w = a.shape[:2]
+    out = np.zeros((h + 40, w, 4), np.float32)
+    # Rows in front of the yolk bend down over the sausage's rounded front,
+    # most at the middle of the egg, so the white sags instead of sticking out.
+    xs = np.arange(w)
+    bend = np.sin(np.pi * np.clip(xs / w, 0, 1)) ** 1.5
+    for y in range(h):
+        front = max(0.0, (y - h * .48) / (h * .52))
+        dy = (front ** 1.7) * 30 * bend
+        ty = np.clip(np.round(y + dy).astype(int), 0, h + 39)
+        out[ty, xs] = np.maximum(out[ty, xs], a[y])
+        ty2 = np.clip(ty + 1, 0, h + 39)
+        out[ty2, xs] = np.maximum(out[ty2, xs], a[y])
+    e = Image.fromarray(out.astype(np.uint8), 'RGBA')
+    # The draped front falls into the shade of the roll.
+    e = shade(e, 1.05, .74, power=1.6)
+    # A soft edge instead of a crisp cut-out line.
+    al = e.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.3))
+    e.putalpha(al)
+    y = sausage_top(cx) - e.height * .34
     return place(e, cx - e.width / 2, y)
 
 # ---------- Halloumi × 2: two grilled slices end to end on the sausage ----------
@@ -249,59 +282,68 @@ def halloumi_pair(cx, span):
         sl = ImageOps.mirror(right) if flip else right
         sl = sl.rotate(angle, resample=Image.BICUBIC, expand=True)
         wdt = span * .5
-        sl = sl.resize((round(wdt), round(sl.height * wdt / sl.width * .5)), Image.LANCZOS)
-        sl = shade(sl, 1.04, .84)
+        sl = sl.resize((round(wdt), round(sl.height * wdt / sl.width * .4)), Image.LANCZOS)
+        sl = shade(sl, 1.06, .86)
+        # The slice's cut side: the same outline repeated a few pixels lower in
+        # pale, lightly browned cheese colour, darker at the bottom.
+        thick = 9
+        side = Image.new('RGBA', (sl.width, sl.height + thick), (0, 0, 0, 0))
+        for k in range(thick, 0, -1):
+            tone = 1 - .35 * k / thick
+            layer_ = Image.new('RGBA', sl.size, (int(214 * tone), int(184 * tone), int(132 * tone), 255))
+            layer_.putalpha(sl.getchannel('A'))
+            side.alpha_composite(layer_, (0, k))
+        side.alpha_composite(sl, (0, 0))
+        sl = side
         x = cx + dx * span - sl.width / 2
         # Tucked between the sausage and the far side of the roll.
-        y = sausage_top(cx + dx * span) - sl.height * .58
+        y = sausage_top(cx + dx * span) - sl.height * .46
         part = place(sl, x, y)
         out = Image.alpha_composite(out, Image.alpha_composite(soft_shadow(part, 5, .55, 4), part))
     return out
 
 # ---------- Fried onions: soft, caramelised white onion strands ----------
-def fried_onions(cx, span, seed=5, count=46):
-    """Strips cut from onion rings: curved arcs that taper, translucent golden
-    to amber, softly glossy, heaped along the top of the sausage."""
+# Cooked white onion strips cut from the client's griddle photo
+# (assets/source/shish/real-griddle.jpg; only the four strips that lie alone
+# on the griddle), kept in assets/source/hotdog/onion-piece-*.png.
+ONION_PIECES = [load('source/hotdog/onion-piece-' + n + '.png') for n in ('75a', '75b', '243', '10')]
+
+def fry(piece, amount):
+    """Takes lightly cooked onion further, to soft fried onion: golden to amber,
+    a little darker at the edges where it caught the griddle."""
+    a = arr(piece)
+    lum = a[..., :3].mean(-1, keepdims=True)
+    gold = np.concatenate([np.clip(lum * 1.08 + .04, 0, 1), lum * (.80 - .12 * amount), lum * (.40 - .14 * amount)], -1)
+    a[..., :3] = a[..., :3] * .15 + gold * .85
+    al = Image.fromarray((a[..., 3] * 255).astype(np.uint8))
+    inner = np.asarray(al.filter(ImageFilter.GaussianBlur(6))).astype(np.float32) / 255
+    rim = np.clip((a[..., 3] - inner) * 2.5, 0, 1)
+    a[..., :3] *= np.stack([1 - rim * .25, 1 - rim * .38, 1 - rim * .5], -1)
+    a[..., 3] *= .96
+    return img(a)
+
+def fried_onions(cx, span, seed=5, count=15):
+    """A loose heap of fried onion strips along the top of the sausage."""
     rnd = random.Random(seed)
-    k = 3
-    big = Image.new('RGBA', (W * k, H * k), (0, 0, 0, 0))
-    d = ImageDraw.Draw(big, 'RGBA')
-    strands = []
-    for i in range(count):
-        u = max(-.5, min(.5, rnd.gauss(0, .26)))
-        x = cx + u * span
-        y = sausage_top(x) + 8 + rnd.random() * 26 - abs(u) * 12
-        strands.append((y, x, rnd.uniform(16, 34), rnd.uniform(0, 2 * math.pi), rnd.uniform(1.1, 2.4), rnd.uniform(7, 11), rnd.random()))
-    strands.sort()
-    for y, x, radius, start, sweep, wdt, cook in strands:
-        n = 22
-        pts = []
-        for j in range(n + 1):
-            t = j / n
-            a = start + sweep * t
-            pts.append((x + math.cos(a) * radius, y + math.sin(a) * radius * .5, math.sin(math.pi * t) ** .45))
-        body = tuple(int(a + (b - a) * cook) for a, b in zip((232, 186, 104), (156, 84, 26)))
-        edge = tuple(int(c * .58) for c in body)
-        light = tuple(min(255, int(c * 1.18 + 30)) for c in body)
-        def stroke(colour, scale, dx=0, dy=0, keep=lambda j: True):
-            for j in range(n):
-                if not keep(j): continue
-                (x1, y1, w1), (x2, y2, w2) = pts[j], pts[j + 1]
-                wd = max(1, int(wdt * scale * (w1 + w2) / 2 * k))
-                d.line([((x1 + dx) * k, (y1 + dy) * k), ((x2 + dx) * k, (y2 + dy) * k)], fill=colour, width=wd)
-                d.ellipse([(x2 + dx) * k - wd / 2, (y2 + dy) * k - wd / 2, (x2 + dx) * k + wd / 2, (y2 + dy) * k + wd / 2], fill=colour)
-        stroke((30, 14, 4, 90), 1.25, 0, 2.2)
-        stroke(edge + (230,), 1.0)
-        stroke(body + (215,), .7)
-        stroke(light + (130,), .26, -.3, -wdt * .2)
-        if rnd.random() < .6:
-            stroke((255, 240, 205, 170), .12, -.4, -wdt * .26, keep=lambda j: 6 <= j <= 13)
-    small = big.resize((W, H), Image.LANCZOS)
-    a = arr(small)
-    noise = np.random.default_rng(seed).normal(0, .04, a.shape[:2])
-    a[..., :3] *= (1 + noise)[..., None]
-    small = img(a)
-    return Image.alpha_composite(soft_shadow(small, 4, .5, 3), small)
+    out = blank()
+    spots = sorted((rnd.random(), (i + rnd.uniform(.1, .9)) / count - .5) for i in range(count))
+    for depth, u in spots:
+        u = max(-.47, min(.47, u))
+        piece = rnd.choice(ONION_PIECES)
+        if rnd.random() < .5: piece = ImageOps.mirror(piece)
+        if rnd.random() < .3: piece = ImageOps.flip(piece)
+        piece = piece.rotate(rnd.uniform(-70, 70), resample=Image.BICUBIC, expand=True)
+        scale = rnd.uniform(.28, .36)
+        # Seen from the front and above, the heap is flattened in depth.
+        piece = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale * .62))), Image.LANCZOS)
+        piece = ImageEnhance.Color(fry(piece, rnd.random())).enhance(1.3)
+        piece = shade(piece, .9 + .12 * depth, .96)
+        x = cx + u * span - piece.width / 2
+        mound = 1 - (2 * abs(u)) ** 2
+        y = sausage_top(cx + u * span) - piece.height * .55 + 14 - depth * 16 * mound
+        part = place(piece, x, y)
+        out = Image.alpha_composite(out, Image.alpha_composite(soft_shadow(part, 3, .32, 2), part))
+    return out
 
 layers = {
     'ground': ground, 'back': back, 'sausage-shadow': sausage_shadow,
@@ -363,6 +405,12 @@ def export(out_dir=OUT):
     e = egg_layer(CX, SPAN * .46)
     save('egg', Image.alpha_composite(soft_shadow(e, 7, .55, 6), e))
     save('halloumi', halloumi_pair(CX, SPAN * .74))
+    onions = fried_onions(CX, SPAN * .78)
+    save('fried-onions', onions)
+    # The choice tile: a close crop of the same heap.
+    bb = onions.getbbox()
+    mid = (bb[0] + bb[2]) // 2
+    onions.crop((mid - 150, bb[1], mid + 150, bb[3])).save(out_dir / 'fried-onions-tile.webp', 'WEBP', quality=84)
     # Card stills: the same scene at rest, one per product.
     cards = {'hot-dog': set(), 'hot-dog-with-cheese': {'cheese'}, 'hot-dog-with-cheese-and-egg': {'cheese', 'egg'}}
     for name, sel in cards.items():
