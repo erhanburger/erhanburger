@@ -199,3 +199,10 @@
 - Tur 3 sonucu: eleştirmen 5,8/10, RED (4,9 → 5,2 → 5,8). Düzelenler: klon görünüm, hayalet nugget, 9'da altılının yerinde kalması, patates tepsisi, içecek oranı, kartların sahneyle eşleşmesi, QA'nın bulduğu tuz/sirke hatası. Kalanlar (eleştirmene göre ancak gerçek fotoğrafla çözülür): sos fiziği (parlaklık, emilme, damlama), ortak ışık ve gölge, doğal yığın derinliği. Yedi sos birden seçilince çizgiler şerit bandı oluşturuyor.
 - QA (bağımsız): engelleyici yok. Bulunan büyük hata (Deal 4'te tuz/sirke nuggets üzerine düşüyordu) düzeltildi; 6 parçada BBQ'nun mayonezi örtmesi düzeltildi.
 - Kullanıcı kararı: Deal 4'te 6 nugget doğru; 9 parça +£1.50 (Deal 4 9 parça = £9.30). Meal kartlarında nötr şişe (Deal 4 ve tutarlılık için Deal 5); müşteri içeceğini seçince değişir.
+
+## Ana sayfa, chips ve Chicken Burger (29 Kasım 2026)
+
+- Ana sayfa yemekle açılıyor: tek "Start your order" (tüm menü), hemen altında kategori kartları; Build a Half Pounder, burgerin üstündeki örnek fiş ve Half Pounder yönlendirmesi kaldırıldı. Tanıtım, nasıl sipariş verilir, hakkımızda ve adres aşağıda. İki yaklaşım karşılaştırıldı: A (yemek + tek buton + kategoriler) seçildi; B (yalnızca kategori ızgarası) ilk ekranda yemek ve marka hissi vermediği için elendi.
+- Navigasyon her sayfada Home, Menu, Basket (Build yalnızca Half Pounder'a gidiyordu).
+- Chips: Regular tam porsiyon (aynı boyutta patatesler), Large üstüne ikinci yığın ekliyor; seçim karolarında fark görünüyor; soslar zikzak çizgi. Fiyatlar aynı.
+- Chicken Burger: onaylı tavuk fotoğrafından bükülerek üretilen geniş, düzensiz çıtır fileto (`scripts/build-chicken-fillet.py`); Chicken Burger, with Cheese, Deal 3 ve kartlarında. Filigranlı referans yalnızca rehber.

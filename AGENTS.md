@@ -52,3 +52,10 @@
 - Before a drink is chosen, a neutral bottle stands in; a brand is never shown as the customer's choice.
 - Portion choices change the real number of pieces on screen; size is never faked by scaling one image.
 - Unverified meal prices (e.g. 9 nuggets in a meal) are not guessed: the option stays hidden behind a named constant and the client is asked.
+
+## Permanent home, navigation and portion rules (client brief, 29 November 2026)
+
+- The site is an ordering experience first. The home page opens on food imagery with one order button (to the full menu) and the menu categories right after it; brand story, how ordering works, opening hours and location come below. No product-specific shortcuts (e.g. "Build a Half Pounder") and no decorations over the food.
+- Navigation is Home, Menu and Basket on every page. A product page always leads back to the menu.
+- Portions are shown by the amount of food, never by scaling one picture: chips share one bed with chips at the same size and Large adds a heap; nuggets add pieces. Choice tiles show the portion difference.
+- Each product keeps its own identity in the picture: the chicken burger shows a wide, uneven crispy fillet (`assets/chicken/fillet.webp`), the veggie burger a round patty. Watermarked references are used only as guides, never as assets.
