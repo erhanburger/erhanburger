@@ -55,6 +55,8 @@ w = np.clip((nn - .55) / .15, 0, 1)
 a[..., 3] = a[..., 3] * (1 - w) + eroded * w
 a[..., 3] = np.asarray(Image.fromarray(a[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)
 img = Image.fromarray(a.astype(np.uint8), 'RGBA')
+# Trim the soft fringe left by the photo's cut-out so no pale halo shows.
+img.putalpha(img.getchannel('A').filter(ImageFilter.MinFilter(3)).point(lambda v: 0 if v < 40 else v))
 img = ImageEnhance.Color(img).enhance(1.05)
 img = img.crop(img.getbbox())
 img.save(ROOT / 'chicken/fillet.webp', 'WEBP', quality=88)

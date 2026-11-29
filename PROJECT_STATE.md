@@ -206,3 +206,4 @@
 - Navigasyon her sayfada Home, Menu, Basket (Build yalnızca Half Pounder'a gidiyordu).
 - Chips: Regular tam porsiyon (aynı boyutta patatesler), Large üstüne ikinci yığın ekliyor; seçim karolarında fark görünüyor; soslar zikzak çizgi. Fiyatlar aynı.
 - Chicken Burger: onaylı tavuk fotoğrafından bükülerek üretilen geniş, düzensiz çıtır fileto (`scripts/build-chicken-fillet.py`); Chicken Burger, with Cheese, Deal 3 ve kartlarında. Filigranlı referans yalnızca rehber.
+- Bağımsız eleştirmen, tur 2: Ana sayfa 7,7 KABUL; Chips 6,1 koşullu KABUL (veto kalktı); Chicken Burger 5,8 kıl payı RED. Kalanlar: tüm burgerlerin ortak domates/peynir görselleri, çizilmiş sos çizgileri, filetonun hâlâ "kalıp köfte" gibi görünmesi, uzun parlak brioche ekmek. Eleştirmene göre bunlar son aşamadaki gerçek fotoğraf çekimine kalırsa ara sürüm olarak kabul edilebilir. Tur 3: Deal 4/5 kart patatesleri büyütüldü, filetonun kenar halesi temizlendi.
