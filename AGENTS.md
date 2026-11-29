@@ -27,3 +27,13 @@
 - Begin with independent browser journeys. Customer agents select products, customise and add to the preview basket on desktop and mobile. The critic and QA review discoverability, commercial and menu logic, accessibility, realism, motion and edge cases.
 - Share evidence across roles, agree the smallest verified improvements, implement on `burger-builder`, and ask independent agents to retest. Limit each development task to three improvement rounds. Verify facts against the approved menu or user instructions. Record unresolved prices, ingredients and commercial rules.
 - Match the preparation and animation to the actual product. Preserve the approved Charcoal Studio language, British English and GBP. Commit and push reviewed work as it is completed. Release or changes to the live site require separate user approval.
+
+## Permanent product-scene principles (client brief, 29 November 2026)
+
+- Each product category has its own placement rules (geometry, layer order, where toppings and sauces go). Hamburger layers and stacking are never applied to another product without thought. A shared engine handles timing, adding and removing, loading, selection state, interruption, replay and performance; product scenes own geometry, camera, scale, depth order, sauce paths and preparation order (`hotdog-scene.js`, `photo-scene.js`, `sauce-engine.js`).
+- The selection is the single source of truth. Animations only show the way to it: they can be interrupted, never decide the result, and the final scene always matches the current choices and price.
+- Visual realism matters as much as working code. Judge it from real browser screenshots and animation frames, never from code or passing tests. A reviewer who cannot see the images does not approve them.
+- Menu cards and the interactive scene must match (cards are stills of the same layers).
+- Several sauces must stay distinguishable: each sauce has its own lane and pattern; one sauce never hides another.
+- Every orderable product supports a per-line special request (`special-requests.js`). Requests never change choices, prices or allergy advice.
+- Independent critics' reasoned vetoes are acted on. Failed methods are recorded (e.g. `docs/design/HOTDOG_SPEC.md`, `docs/design/SHISH_IMAGING_PLAN.md`) and not repeated. Work not actually done is never reported as done.

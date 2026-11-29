@@ -15,6 +15,14 @@
 - [x] Katmanların düşüşünü, sos şişesi ve sos izini, ekran dışında animasyonu bekletmeyi ve azaltılmış hareket seçeneğini ekle.
 - [x] Playwright 1.65.1 ve Chromium 156 ile masaüstü ve 360 px dokunmatik mobil emülasyonda GLB yükleme, döndürme, katman ayırma, sos değiştirme ve sepeti kontrol et. GLB ve WebGL hatalarında fotoğraf yedeğini doğrula.
 
+## Hot dog ve Special Requests (29 Kasım 2026)
+
+- [x] Special Requests: ortak bileşen, ürün sayfası, sepet, WhatsApp, kalıcılık, düzenleme.
+- [x] Hot dog sahnesi: katmanlı roll ve sosis, peynir, ekstra peynir, yumurta, halloumi, şeritli soslar, menü kartları.
+- [x] Hot dog seçenekleri: yalnızca Extra cheese, Egg, Halloumi × 2.
+- [ ] Bağımsız görsel eleştiri ve müşteri/QA sonuçlarına göre en fazla üç iyileştirme turu.
+- [ ] Kullanıcıdan: Fried onions fiyatı ve ChatGPT görseli; yumurtanın dükkândaki sunumu.
+
 ## Sonraki adımlar
 
 - [ ] Netlify önizlemesine yetkili erişim sağlandığında `burger-builder` dalının yayınını doğrula.
