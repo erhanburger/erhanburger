@@ -59,3 +59,9 @@
 - Navigation is Home, Menu and Basket on every page. A product page always leads back to the menu.
 - Portions are shown by the amount of food, never by scaling one picture: chips share one bed with chips at the same size and Large adds a heap; nuggets add pieces. Choice tiles show the portion difference.
 - Each product keeps its own identity in the picture: the chicken burger shows a wide, uneven crispy fillet (`assets/chicken/fillet.webp`), the veggie burger a round patty. Watermarked references are used only as guides, never as assets.
+
+## Permanent brand colour system (client brief, 29 November 2026)
+
+- The site uses the kiosk's red, black and white: red brand header (ER-HAN white, BURGER heritage yellow #F5C629, yellow nowhere else), matte black grounds, white cards, sheet and ticket with a thin red edge, red actions, black bottom bar with the red basket. Tokens in `tokens.css`; `.surface-dark` flips text and fills for black grounds, cards restore light tokens. Never hard-code colours in components.
+- Red text on black uses #EF4A45 (large) or #FF6B66 (small); the signage red #B50920 is for fills and red on white. Every new component is checked for contrast on both grounds (text 4.5:1, edges and focus rings 3:1).
+- Food photographs, scenes and animations are never recoloured or filtered.

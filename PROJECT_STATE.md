@@ -208,3 +208,9 @@
 - Chicken Burger: onaylı tavuk fotoğrafından bükülerek üretilen geniş, düzensiz çıtır fileto (`scripts/build-chicken-fillet.py`); Chicken Burger, with Cheese, Deal 3 ve kartlarında. Filigranlı referans yalnızca rehber.
 - Bağımsız eleştirmen, tur 2: Ana sayfa 7,7 KABUL; Chips 6,1 koşullu KABUL (veto kalktı); Chicken Burger 5,8 kıl payı RED. Kalanlar: tüm burgerlerin ortak domates/peynir görselleri, çizilmiş sos çizgileri, filetonun hâlâ "kalıp köfte" gibi görünmesi, uzun parlak brioche ekmek. Eleştirmene göre bunlar son aşamadaki gerçek fotoğraf çekimine kalırsa ara sürüm olarak kabul edilebilir. Tur 3: Deal 4/5 kart patatesleri büyütüldü, filetonun kenar halesi temizlendi.
 - Kullanıcı kararları: meal deal'lerde ilk peynir ücretsiz (Half Burger ve Hot Dog meal'lerinde iki dilim), fazlası Extra cheese +£0.30; standalone "with Cheese" fiyatları aynı kalıyor. Salt/vinegar tüm meal'lerde "Chips" grubunda ("Salt on chips", "Vinegar on chips") ve animasyon patatesin üzerine düşüyor. Deal 5 sahnesinde ücretsiz peynir iki dilim. Açık: Deal 2 sahnesinde ikinci peynir dilimi henüz gösterilmiyor (eski ortak meal sahnesi; burger yenilenirken).
+
+## Marka renk sistemi (29 Kasım 2026)
+
+- Krem tema dükkânın kırmızı-siyah-beyaz kimliğine çevrildi (`af9506e` → `eb9293f` ve sonrası). Geri dönüş noktası krem sürüm: `8dfb4d7`.
+- Bağımsız tasarım paneli: tur 1 RED (footer metni siyah üstüne siyah, AA altı kırmızı yazılar, görünmeyen kenarlar), tur 2 KABUL: marka uyumu 8,5, renk uyumu 9, hiyerarşi 8,5, profesyonellik 9, yemek sunumu 9, mobil 8,5, masaüstü 9, erişilebilirlik 8,5, ticari etki 8,5, tutarlılık 9, işlev korunumu 10. Tur 2 küçük önerileri de uygulandı.
+- Bağımsız QA: 44 ürün 5 cihaz boyutunda hatasız; fiyatlar, zorunlu seçimler, sepet, yenileme, WhatsApp doğru. Bulunan 320 px'te sipariş çubuğunun taşması ve boş sepette "Keep browsing" görünmemesi düzeltildi.

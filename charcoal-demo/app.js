@@ -323,8 +323,8 @@ function updatePriceAndControls() {
   const total = getUnitPricePence(product, selected)
   const extras = total - product.basePricePence
   priceTotal.textContent = formatPrice(total)
-  // Phones show the short form ("+ £0.30 extras"); wider screens add the base.
-  priceBreakdown.replaceChildren(...(extras ? [make('span', 'breakdown-base', formatPrice(product.basePricePence) + ' '), '+ ' + formatPrice(extras) + ' extras'] : ['Base price']))
+  // Phones show "incl. £0.30 extras"; wider screens add the base price first.
+  priceBreakdown.replaceChildren(...(extras ? [make('span', 'breakdown-base', 'Base ' + formatPrice(product.basePricePence) + ' · '), 'incl. ' + formatPrice(extras) + ' extras'] : ['Base price']))
   if (phase === 'build') addPrice.textContent = formatPrice(total)
   if (total !== lastPrice) {
     delta.textContent = (total > lastPrice ? '+' : '−') + formatPrice(Math.abs(total - lastPrice))

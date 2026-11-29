@@ -1621,3 +1621,7 @@ html.has-sheet { overflow: hidden; }
   .controls { height: calc(44px + var(--s-2) + 1.35 * var(--tile-row)); }
   .builder-title h1 { font-size: 1.3rem; }
 }
+/* Design panel round 2. */
+@media (min-width: 900px) { .surface-dark .category-link[aria-current] .category-no, .surface-dark .category-link[aria-current] .category-count { color: #fff; } }
+@media (max-width: 899px) { .surface-dark .category-link[aria-current] { box-shadow: none; border-color: var(--red-on-dark); border-width: 2px; } }
+.appbar .status-pill.is-closed::before, .status-pill.is-closed::before, .open-line.is-closed::before { background: var(--red-on-dark); }
