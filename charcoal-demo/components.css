@@ -95,7 +95,7 @@ html.has-sheet { overflow: hidden; }
 .status-long { display: none; }
 @media (min-width: 1100px) { .status-long { display: inline; } }
 @media (max-width: 380px) { .brand-word { font-size: 1.5rem; } .appbar .status-pill { padding-inline: 8px; letter-spacing: .02em; } }
-@media (max-width: 359px) { .brand-word span { display: none; } .tabbar .tabbar-basket { gap: var(--s-2); } }
+@media (max-width: 359px) { .brand-word { font-size: 1.35rem; } .brand-mark { width: 26px; height: 26px; } .tabbar .tabbar-basket { gap: var(--s-2); } }
 .appbar-nav { display: none; align-items: center; gap: var(--s-1); }
 .appbar-nav a, .appbar-basket {
   display: inline-flex;
@@ -1563,3 +1563,11 @@ html.has-sheet { overflow: hidden; }
 .surface-dark .tile[aria-pressed="true"] .tile-disc { background: #fff; box-shadow: 0 0 0 3px var(--brand-black), 0 0 0 6px var(--red-on-dark); }
 .surface-dark .tile:not(:disabled):hover .tile-disc { border-color: var(--red-on-dark); }
 .surface-dark .tile-text { color: var(--brand-black); }
+/* Phones held sideways: the hero image leaves room for the headline and button. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero--food .hero-inner { grid-template-columns: 1fr 1fr; align-items: center; }
+  .hero--food .hero-inner { align-items: start; }
+  .hero--food .hero-pass { aspect-ratio: auto; height: 52vh; }
+  .hero--food .hero-title { font-size: 1.9rem; }
+  .hero-cta { min-height: var(--tap); }
+}
