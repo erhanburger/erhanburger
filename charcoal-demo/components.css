@@ -1024,6 +1024,23 @@ html.has-sheet { overflow: hidden; }
 .stage-photo.is-entering { animation: photo-in 280ms var(--ease-out) both; }
 @keyframes photo-in { from { opacity: 0; transform: scale(.975); } }
 .stage-sauce { position: absolute; z-index: 3; pointer-events: none; }
+/* Chicken nuggets scene (nugget-scene.js): the tray of 6 or 9; a meal puts
+   chips and the drink beside it. */
+.stage[data-visual="nuggets"] .rig { --tag-room: 44px; bottom: 16%; width: min(84cqw, calc((70cqh - var(--tag-room)) / .42), 640px); }
+.stage[data-visual="nuggets"][data-meal="true"] .rig { width: min(96cqw, calc((70cqh - var(--tag-room)) / .3), 780px); }
+.stage[data-visual="nuggets"] .contact { display: none; }
+.ng-plate, .art-nuggets { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+.stage[data-visual="nuggets"][data-meal="true"] .ng-plate { width: 64%; left: -3%; }
+.ng-tray { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: drop-shadow(0 8px 8px rgb(10 5 2 / .5)); }
+.ng-nugget { position: absolute; display: block; height: auto; max-width: none; user-select: none; }
+.ng-sauce { transition: opacity 200ms; }
+.art .art-nuggets { left: 8%; bottom: 22%; width: 84%; }
+.art[data-meal="true"] .art-nuggets { left: 2%; width: 58%; bottom: 26%; }
+.art .art-nuggets img { position: absolute; }
+@media (max-width: 899px) {
+  .stage[data-visual="nuggets"] .rig { --tag-room: 30px; bottom: 9%; width: min(96cqw, calc((84cqh - var(--tag-room)) / .42), 640px); }
+  .stage[data-visual="nuggets"][data-meal="true"] .rig { width: min(100cqw, calc((84cqh - var(--tag-room)) / .3), 780px); }
+}
 /* Hot dog scene: photographic layers of one open roll (hotdog-scene.js). The
    roll fills the width with room above it for the sauce bottles. */
 .stage[data-visual="hotdog"] .rig { --tag-room: 44px; bottom: 19%; width: min(94cqw, calc((66cqh - var(--tag-room)) / .467), 780px); }
@@ -1034,9 +1051,10 @@ html.has-sheet { overflow: hidden; }
 .hd-plate { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 .hd-layer { position: absolute; display: block; height: auto; max-width: none; user-select: none; will-change: transform; }
 .stage[data-visual="hotdog"][data-meal="true"] .hd-plate { width: 68%; left: -3%; }
-.hd-side { position: absolute; z-index: 2; display: block; height: auto; max-width: none; filter: drop-shadow(0 6px 6px rgb(10 5 2 / .55)); pointer-events: none; }
-.hd-chips { left: 57%; bottom: 3%; width: 32%; }
-.hd-drink { left: 88%; bottom: 5%; translate: -50% 0; }
+.meal-side { position: absolute; z-index: 2; display: block; height: auto; max-width: none; filter: drop-shadow(0 6px 6px rgb(10 5 2 / .55)); pointer-events: none; }
+.meal-chips { left: 57%; bottom: 3%; width: 32%; }
+.meal-drink { left: 88%; bottom: 5%; translate: -50% 0; }
+.meal-drink.is-placeholder { opacity: .5; filter: none; }
 .art[data-meal="true"] .art-hotdog { left: 3%; width: 60%; bottom: 30%; }
 .art-hotdog-chips { position: absolute; left: 56%; bottom: 25%; width: 30%; height: auto; }
 .art-hotdog-drink { position: absolute; left: 83%; bottom: 25%; height: auto; translate: -50% 0; }

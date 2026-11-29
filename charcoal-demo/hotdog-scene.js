@@ -16,7 +16,8 @@
 // there: they can be interrupted at any point and never decide the result.
 import { hotDogPlate } from './hotdog-plate.js'
 import { sauceProfiles } from './sauce-motion.js'
-import { createSauceEngine } from './sauce-engine.js'
+import { createSauceEngine, paintBead } from './sauce-engine.js'
+import { createMealSides } from './meal-sides.js'
 
 const assets = './assets/hotdog/'
 const plate = hotDogPlate
@@ -36,61 +37,6 @@ const sauceLanes = {
   // Chilli: a fine, dark red, glossy line at the front, so it never hides in the others.
   'chilli-sauce': { depth: 0.055, pattern: 'wave', turns: 9, amp: 0.004, thickness: .0098,
     colours: ['#4c0d06', '#a8190c', '#ff7a4a'] },
-}
-
-function mix(a, b, share) {
-  const parse = hex => [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16))
-  const [x, y] = [parse(a), parse(b)]
-  return 'rgb(' + x.map((value, index) => Math.round(value + (y[index] - value) * share)).join(',') + ')'
-}
-
-// A piped bead of sauce: thicker where the bottle paused at a turn, thinner
-// on the straights, ends that thin and break off; a dark edge, the sauce's
-// colour, a pale rounded crown and a broken glossy highlight from the upper
-// left. The engine adds a soft shadow under it.
-function paintBead(context, layer, progress, alpha, width) {
-  const count = Math.max(3, Math.round(layer.samples * progress))
-  const points = []
-  for (let index = 0; index < count; index++) {
-    const t = progress * index / (count - 1)
-    const p = layer.point(t, width)
-    points.push({ x: p.x, y: -p.y, t })
-  }
-  for (let index = 0; index < points.length; index++) {
-    const a = points[Math.max(0, index - 2)]
-    const b = points[index]
-    const c = points[Math.min(points.length - 1, index + 2)]
-    const turn = Math.abs(Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x))
-    const bend = Math.min(1, (turn > Math.PI ? 2 * Math.PI - turn : turn) * 1.6)
-    const ends = Math.min(1, .2 + b.t * 16, .2 + (progress - b.t) * 22) ** .8
-    const swell = 1 + .16 * Math.sin(b.t * 31 + layer.phase) + .08 * Math.sin(b.t * 97 + layer.phase * 3)
-    b.w = layer.thickness * width * ends * swell * (1 + .55 * bend)
-    b.on = layer.gaps ? Math.sin(b.t * Math.PI * 2 * layer.turns * 2 + layer.phase) > -.25 : true
-  }
-  const [edge, body, light] = layer.sauce.colours
-  const pass = (colour, scale, opacity, dx = 0, dy = 0, keep = () => true) => {
-    context.strokeStyle = colour
-    context.globalAlpha = alpha * opacity
-    for (let index = 1; index < points.length; index++) {
-      const a = points[index - 1]
-      const b = points[index]
-      if (!a.on || !b.on || !keep(b)) continue
-      context.lineWidth = Math.max(.6, b.w * scale)
-      context.beginPath()
-      context.moveTo(a.x + dx * a.w, a.y + dy * a.w)
-      context.lineTo(b.x + dx * b.w, b.y + dy * b.w)
-      context.stroke()
-    }
-  }
-  context.save()
-  context.lineCap = 'round'
-  context.lineJoin = 'round'
-  pass(edge, 1.1, .7)
-  pass(body, .86, 1, -.02, -.04)
-  pass(mix(body, light, .35), .5, .55, -.08, -.16)
-  pass(light, .2, .45 + layer.sauce.shine * .45, -.12, -.27, ({ t }) => Math.sin(t * 41 + layer.phase) > -.4)
-  pass('#ffffff', .08, layer.sauce.shine * .6, -.14, -.3, ({ t }) => Math.sin(t * 29 + layer.phase) > .35)
-  context.restore()
 }
 
 const clamp = value => Math.max(0, Math.min(1, value))
@@ -303,29 +249,9 @@ export const HotDogScene = (() => {
     engine.reconcile({ delay: Math.max(60, longest - 120) })
   }
 
-  // Meal deals: the chosen drink stands beside the chips; a new choice drops in.
-  let drink = null
+  let sides = null
   function showDrink() {
-    if (!product.hotdog.meal) return
-    const choice = options.find(option => selection.has(option.id) && option.layerKeys?.some(key => key.startsWith('drink-')))
-    const src = choice ? choice.cutout ?? choice.image : null
-    if (drink?.dataset.choice === choice?.id) return
-    const old = drink
-    if (old) {
-      const run = animate(old, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-12%)' }], { duration: 200 })
-      if (run) run.finished.then(() => old.remove(), () => {})
-      else old.remove()
-    }
-    drink = null
-    if (!src) return
-    drink = document.createElement('img')
-    drink.className = 'hd-side hd-drink'
-    drink.alt = ''
-    drink.src = src
-    drink.dataset.choice = choice.id
-    drink.style.width = (choice.sceneWidth ? choice.sceneWidth * .36 : .12) * 100 + '%'
-    rig.append(drink)
-    drop(drink, 0)
+    sides?.update(selection)
   }
 
   function targets() {
@@ -353,11 +279,7 @@ export const HotDogScene = (() => {
     if (product.hotdog.meal) {
       // The roll moves left and shrinks so the chips and the drink fit beside it.
       stage.dataset.meal = 'true'
-      const chips = document.createElement('img')
-      chips.className = 'hd-side hd-chips'
-      chips.alt = ''
-      chips.src = product.hotdog.meal.chips
-      rig.append(chips)
+      sides = createMealSides({ rig, options, chips: product.hotdog.meal.chips, animate, drop })
     }
     base.append(layer('ground', 0), layer('back', 1), layer('sausage-shadow', 3, 'hd-sausage'),
       layer('sausage', 3, 'hd-sausage'), layer('front-shadow', 9), layer('front', 10))

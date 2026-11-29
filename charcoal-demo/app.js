@@ -4,6 +4,7 @@ import {
 import { CharcoalScene } from './scene.js'
 import { PhotoScene } from './photo-scene.js'
 import { HotDogScene } from './hotdog-scene.js'
+import { NuggetScene } from './nugget-scene.js'
 import { productProfile } from './product-profiles.js'
 import { createBasketUI } from './basket-ui.js'
 import { initShell, make } from './shell.js'
@@ -19,8 +20,8 @@ const selected = createDefaultSelections(product, preset)
 const preview = productProfile(product, CharcoalScene.defaultProfile)
 const options = product.optionGroups.flatMap(group => group.options)
 // Products shown in a photograph get sauces over the photo; the rest are stacked.
-const photoScene = preview.layout === 'photo' || preview.layout === 'hotdog'
-const Scene = preview.layout === 'hotdog' ? HotDogScene : photoScene ? PhotoScene : CharcoalScene
+const photoScene = ['photo', 'hotdog', 'nuggets'].includes(preview.layout)
+const Scene = { hotdog: HotDogScene, nuggets: NuggetScene, photo: PhotoScene }[preview.layout] ?? CharcoalScene
 const $ = selector => document.querySelector(selector)
 const builder = $('.builder')
 const groupsNode = $('#choice-groups')

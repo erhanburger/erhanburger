@@ -9,6 +9,7 @@
 import { productProfile } from './product-profiles.js'
 import { burgerProfile } from './burger-layers.js'
 import { createDefaultSelections } from './catalog.js'
+import { nuggetLayout, placeNugget, plateAspect, trayAsset, nuggetAsset } from './nugget-layout.js'
 // Lazy pictures still arrive even if the page is never scrolled (for example a
 // full-page capture or a preview that cannot detect scrolling).
 let sweepScheduled = false
@@ -78,6 +79,40 @@ export function productArt(product, { eager = false, className = '' } = {}) {
     node.className = 'art-shish'
     art.append(node)
     count++
+  } else if (profile.layout === 'nuggets') {
+    // The builder's tray of 6 nuggets, from the same layout; a meal adds its
+    // chips and the card's drink beside it.
+    art.dataset.visual = 'nuggets'
+    const plate = document.createElement('div')
+    plate.className = 'art-nuggets'
+    plate.style.aspectRatio = String(1 / plateAspect)
+    const tray = image(trayAsset, eager, onError)
+    tray.className = 'ng-tray'
+    plate.append(tray)
+    count++
+    for (const nugget of nuggetLayout(6)) {
+      const node = image(nuggetAsset, eager, onError)
+      node.className = 'ng-nugget'
+      placeNugget(node, nugget)
+      plate.append(node)
+      count++
+    }
+    art.append(plate)
+    if (product.nuggets.meal) {
+      art.dataset.meal = 'true'
+      const chips = image(product.nuggets.meal.chips, eager, onError)
+      chips.className = 'art-hotdog-chips'
+      art.append(chips)
+      count++
+      const choice = product.optionGroups.flatMap(group => group.options).find(option => option.id === product.cardChoices?.[0])
+      if (choice) {
+        const can = image(choice.cutout ?? choice.image, eager, onError)
+        can.className = 'art-hotdog-drink'
+        can.style.width = (choice.sceneWidth ? choice.sceneWidth * .3 : .1) * 100 + '%'
+        art.append(can)
+        count++
+      }
+    }
   } else if (profile.layout === 'hotdog') {
     // A still of the builder's hot dog scene, made from the same layers.
     art.dataset.visual = 'hotdog'

@@ -196,7 +196,19 @@ const hotDogMealToppings = group('toppings', 'Toppings', [
   ...hotDogToppings.options,
 ], 'photos')
 
+// Deal 4: the nuggets' own groups plus the drink. The live menu does not say
+// how many nuggets the meal has or what 9 cost in it: it is shown with 6, and
+// 9 is offered once the shop confirms the upgrade price (pence, or null).
+const mealNineUpgradePence = null
+const mealNuggetCount = { ...group('pieces', 'Pieces', [
+  nuggetCount.options[0],
+  ...(mealNineUpgradePence === null ? [] : [{ ...nuggetCount.options[1], pricePence: mealNineUpgradePence }]),
+], 'photos', 1, 1), defaultOptionIds: ['nuggets-6'] }
+// The live menu offers salt and vinegar on meal deals; here they belong to the chips.
+const chipsSeasoning = group('chips-seasoning', 'Chips', [option('salt', 'Salt on chips'), option('vinegar', 'Vinegar on chips')])
+
 export const optionPolicies = {
+  'nuggets-meal': [mealNuggetCount, mealDrink, sideSauces, chipsSeasoning],
   hotdog: [hotDogToppings, sauceGroup],
   'hotdog-cheese': [hotDogToppings, sauceGroup, hotDogPreferences],
   'hotdog-meal': [mealDrink, hotDogMealToppings, sauceGroup],

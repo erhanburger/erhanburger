@@ -29,11 +29,17 @@ function hotDogMeal(...args) {
   }
 }
 
+// Deal 4 is the Chicken Nuggets product with chips and a drink: the same
+// nuggets scene, portions and sauces (nugget-scene.js, meal-sides.js).
+function nuggetMeal(...args) {
+  return { ...meal(...args), policy: 'nuggets-meal', nuggets: { meal: { chips: './assets/menu/chips.webp' } } }
+}
+
 export default [
   meal(1, 'Quarter Burger', 790, photos + 'burger-quarter.webp', ['bottom', 'patty-a', 'top'], 'coca-cola-classic', true),
   meal(2, 'Half Burger', 980, photos + 'burger-half.webp', ['bottom', 'patty-a', 'patty-b', 'top'], 'pepsi', true),
   meal(3, 'Chicken Burger', 790, photos + 'chicken-burger.webp', ['bottom', 'chicken', 'top'], 'fanta-orange'),
-  meal(4, 'Chicken Nuggets', 780, photos + 'nuggets.webp', ['nugget'], 'tango-orange'),
+  nuggetMeal(4, 'Chicken Nuggets', 780, photos + 'nuggets.webp', ['nugget'], 'tango-orange'),
   hotDogMeal(5, 'Hot Dog', 790, photos + 'hot-dog.webp', ['dog-bottom', 'sausage', 'dog-top'], 'coca-cola-zero', true),
   meal(6, 'Veggie Burger', 790, photos + 'burger-veggie.webp', ['bottom', 'veggie', 'top'], 'mirinda-strawberry'),
 ];

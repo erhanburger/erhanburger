@@ -17,6 +17,8 @@ const sides = [
   }),
   menuItem('sides', 'chicken-nuggets', 'Chicken Nuggets', 390, './assets/products/nuggets.webp', {
     visual: 'plate', policy: 'nuggets', components: Array(6).fill('nugget'),
+    // Shown in the nuggets scene (nugget-scene.js), shared with Deal 4.
+    nuggets: {},
     aliases: { 'chicken-nuggets-6': [], 'chicken-nuggets-9': ['nuggets-9'] },
     builderDescription: '6 pieces as standard, or make it 9.',
   }),

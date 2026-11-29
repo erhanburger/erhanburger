@@ -40,6 +40,7 @@ export function productProfile(product, burgerProfile) {
   // Products shown in an approved photograph (photo-scene.js).
   if (product.photo) return { name: product.name, visual: 'shish-photo', layout: 'photo', photo: product.photo };
   // Hot dogs have their own scene (hotdog-scene.js); meal deals keep the shared one.
+  if (product.nuggets) return { name: product.name, visual: 'nuggets', layout: 'nuggets', product };
   if (product.hotdog) return { name: product.name, visual: 'hotdog', layout: 'hotdog', product };
   if (!product.visual) return { image: product.image, name: product.name, ...product.preview };
 
