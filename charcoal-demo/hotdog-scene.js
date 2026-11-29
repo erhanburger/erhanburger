@@ -33,8 +33,8 @@ const sauceLanes = {
   'burger-sauce': { depth: 0.04, pattern: 'line', turns: 3, amp: 0.002, thickness: .017,
     colours: ['#9a5a3c', '#f0a982', '#ffe0cc'] },
   'bbq-sauce': { depth: 0.026, pattern: 'loops', turns: 8, amp: 0.009, thickness: .0105 },
-  // Chilli: short dabs of a dark red, thick sauce, so it never hides in the others.
-  'chilli-sauce': { depth: 0.054, pattern: 'dabs', turns: 13, amp: 0.003, thickness: .0135,
+  // Chilli: a fine, dark red, glossy line at the front, so it never hides in the others.
+  'chilli-sauce': { depth: 0.054, pattern: 'wave', turns: 9, amp: 0.004, thickness: .0082,
     colours: ['#4c0d06', '#a8190c', '#ff7a4a'] },
 }
 
@@ -118,13 +118,16 @@ function laneLayer(sauceKey, index) {
     const x = start + length * t
     let dy = 0
     let dx = 0
-    const a = t * Math.PI * 2 * lane.turns + phase
+    // A hand is never even: the turns come a little early or late and
+    // each swing is a little wider or narrower.
+    const a = t * Math.PI * 2 * lane.turns + phase + .55 * Math.sin(t * 9.1 + phase * 1.7)
+    const reach = .72 + .28 * Math.sin(t * 17.3 + phase * 2.3) * Math.sin(t * 5.1 + phase)
     if (lane.pattern === 'zigzag') {
       // A hand-squeezed zigzag: sharp-ish turns, each a little uneven.
       const tri = 2 / Math.PI * Math.asin(Math.sin(a))
-      dy = Math.sign(tri) * Math.abs(tri) ** .8 * lane.amp * (.85 + .15 * Math.sin(t * 7 + phase))
+      dy = Math.sign(tri) * Math.abs(tri) ** .8 * lane.amp * reach
     } else if (lane.pattern === 'wave') {
-      dy = Math.sin(a) * lane.amp
+      dy = Math.sin(a) * lane.amp * reach
     } else if (lane.pattern === 'dabs') {
       dy = Math.sin(a * .5) * lane.amp
     } else if (lane.pattern === 'loops') {

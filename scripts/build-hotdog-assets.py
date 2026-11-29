@@ -142,10 +142,10 @@ ground.putalpha(gm.point(lambda v: v * .8))
 # A tight, dark contact shadow where the roll touches the board.
 FRONT_BOTTOM = FY + front.height
 cm2 = Image.new('L', (W, H), 0)
-ImageDraw.Draw(cm2).ellipse([BX + 70, FRONT_BOTTOM - 16, W - BX - 70, FRONT_BOTTOM + 12], fill=255)
-cm2 = cm2.filter(ImageFilter.GaussianBlur(7))
+ImageDraw.Draw(cm2).ellipse([BX + 60, FRONT_BOTTOM - 14, W - BX - 60, FRONT_BOTTOM + 8], fill=255)
+cm2 = cm2.filter(ImageFilter.GaussianBlur(5))
 contact = Image.new('RGBA', (W, H), (6, 3, 1, 0))
-contact.putalpha(cm2.point(lambda v: v * .92))
+contact.putalpha(cm2.point(lambda v: min(255, int(v * 1.15))))
 ground = Image.alpha_composite(ground, contact)
 
 
@@ -241,7 +241,7 @@ egg_src = load('egg.webp')
 def egg_layer(cx, width):
     """The fried egg seen from the hot dog's camera (front, about 30° above): a
     squashed oval whose front edge drapes down over the sausage."""
-    e = egg_src.resize((round(width), round(egg_src.height * width / egg_src.width * .62)), Image.LANCZOS)
+    e = egg_src.resize((round(width), round(egg_src.height * width / egg_src.width * .5)), Image.LANCZOS)
     a = np.asarray(e).astype(np.float32)
     h, w = a.shape[:2]
     out = np.zeros((h + 40, w, 4), np.float32)
@@ -262,7 +262,7 @@ def egg_layer(cx, width):
     # A soft edge instead of a crisp cut-out line.
     al = e.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.3))
     e.putalpha(al)
-    y = sausage_top(cx) - e.height * .34
+    y = sausage_top(cx) - e.height * .22
     return place(e, cx - e.width / 2, y)
 
 # ---------- Halloumi × 2: two grilled slices end to end on the sausage ----------
@@ -297,7 +297,7 @@ def halloumi_pair(cx, span):
         sl = side
         x = cx + dx * span - sl.width / 2
         # Tucked between the sausage and the far side of the roll.
-        y = sausage_top(cx + dx * span) - sl.height * .46
+        y = sausage_top(cx + dx * span) - sl.height * .62
         part = place(sl, x, y)
         out = Image.alpha_composite(out, Image.alpha_composite(soft_shadow(part, 5, .55, 4), part))
     return out
@@ -322,7 +322,7 @@ def fry(piece, amount):
     a[..., 3] *= .96
     return img(a)
 
-def fried_onions(cx, span, seed=5, count=15):
+def fried_onions(cx, span, seed=5, count=24):
     """A loose heap of fried onion strips along the top of the sausage."""
     rnd = random.Random(seed)
     out = blank()
@@ -333,16 +333,16 @@ def fried_onions(cx, span, seed=5, count=15):
         if rnd.random() < .5: piece = ImageOps.mirror(piece)
         if rnd.random() < .3: piece = ImageOps.flip(piece)
         piece = piece.rotate(rnd.uniform(-70, 70), resample=Image.BICUBIC, expand=True)
-        scale = rnd.uniform(.28, .36)
+        scale = rnd.choice([rnd.uniform(.2, .26), rnd.uniform(.3, .4)])
         # Seen from the front and above, the heap is flattened in depth.
         piece = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale * .62))), Image.LANCZOS)
-        piece = ImageEnhance.Color(fry(piece, rnd.random())).enhance(1.3)
+        piece = ImageEnhance.Color(fry(piece, rnd.random() ** .7)).enhance(1.3)
         piece = shade(piece, .9 + .12 * depth, .96)
         x = cx + u * span - piece.width / 2
         mound = 1 - (2 * abs(u)) ** 2
-        y = sausage_top(cx + u * span) - piece.height * .55 + 14 - depth * 16 * mound
+        y = sausage_top(cx + u * span) - piece.height * .5 + 18 - depth * 18 * mound
         part = place(piece, x, y)
-        out = Image.alpha_composite(out, Image.alpha_composite(soft_shadow(part, 3, .32, 2), part))
+        out = Image.alpha_composite(out, Image.alpha_composite(soft_shadow(part, 4, .5, 3), part))
     return out
 
 layers = {
@@ -358,12 +358,12 @@ def topping_layers(sel):
     if hal:
         out.append(('halloumi', halloumi_pair(CX, SPAN * .74)))
     if 'cheese' in sel:
-        out.append(('cheese', Image.alpha_composite(soft_shadow(cheese_plate, 6, .5, 5), cheese_plate)))
+        out.append(('cheese', Image.alpha_composite(soft_shadow(cheese_plate, 6, .65, 6), cheese_plate)))
     if 'extra-cheese' in sel:
         out.append(('extra-cheese', Image.alpha_composite(soft_shadow(extra_cheese_plate, 6, .45, 5), extra_cheese_plate)))
     if egg:
         e = egg_layer(CX, SPAN * .46)
-        out.append(('egg', Image.alpha_composite(soft_shadow(e, 7, .55, 6), e)))
+        out.append(('egg', Image.alpha_composite(soft_shadow(e, 6, .75, 7), e)))
     if 'fried-onions' in sel:
         out.append(('fried-onions', fried_onions(CX, SPAN * .8)))
     return out
@@ -400,10 +400,10 @@ def export(out_dir=OUT):
     save('sausage', layers['sausage'])
     save('front-shadow', layers['front-shadow'], 70)
     save('front', layers['front'])
-    save('cheese', Image.alpha_composite(soft_shadow(cheese_plate, 6, .5, 5), cheese_plate))
+    save('cheese', Image.alpha_composite(soft_shadow(cheese_plate, 6, .65, 6), cheese_plate))
     save('extra-cheese', Image.alpha_composite(soft_shadow(extra_cheese_plate, 6, .45, 5), extra_cheese_plate))
     e = egg_layer(CX, SPAN * .46)
-    save('egg', Image.alpha_composite(soft_shadow(e, 7, .55, 6), e))
+    save('egg', Image.alpha_composite(soft_shadow(e, 6, .75, 7), e))
     save('halloumi', halloumi_pair(CX, SPAN * .74))
     onions = fried_onions(CX, SPAN * .78)
     save('fried-onions', onions)
