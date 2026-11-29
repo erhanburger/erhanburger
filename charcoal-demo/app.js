@@ -44,7 +44,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 // jump between them; on phones the tabs show one group at a time.
 const stacked = matchMedia('(min-width: 900px) and (min-height: 560px)')
 
-initShell({ active: 'build' })
+initShell({ active: 'menu' })
 const basketUI = createBasketUI({ dialog: $('#basket-dialog'), keepBrowsingHref: menuHref })
 
 const optionsById = new Map(options.map(option => [option.id, option]))

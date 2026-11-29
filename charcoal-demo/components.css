@@ -1473,3 +1473,28 @@ html.has-sheet { overflow: hidden; }
   .builder.is-added .stage::after { display: none; }
   .button:hover, .menu-item:hover, .deal-card:hover { transform: none; }
 }
+
+/* Home: food first. The pass (food) leads; one order button; then the menu's
+   categories as picture cards. Brand story and visiting details follow. */
+.hero--food .hero-inner { gap: var(--s-3); padding-block: var(--s-3) var(--s-4); }
+.hero--food .hero-pass { min-height: 0; aspect-ratio: 16 / 10; }
+.hero--food .hero-food--main { position: absolute; left: 30%; bottom: 13%; width: 54%; translate: -50% 0; }
+.hero--food .hero-food--side { position: absolute; left: 73%; bottom: 14%; width: 46%; height: auto; translate: -50% 0; filter: drop-shadow(0 8px 10px rgb(10 5 2 / .55)); }
+.hero--food .hero-copy { gap: var(--s-3); }
+.hero--food .hero-title { font-size: clamp(2.1rem, 9vw, 3.6rem); }
+.hero-cta { width: 100%; min-height: 56px; font-size: 1.125rem; }
+.section--tight { padding-block: var(--s-4) var(--s-5); }
+.section--tight .section-head { margin-bottom: var(--s-3); }
+.category-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.category-card { display: grid; gap: 4px; padding: 6px 6px var(--s-3); border: var(--border-strong); border-radius: var(--r-2); background: var(--slip); color: var(--ink); text-decoration: none; }
+.category-card .art { aspect-ratio: 4 / 3; border-radius: var(--r-1); box-shadow: none; }
+.category-card-name { padding-inline: 6px; font: 800 1.05rem/1.15 var(--font-text); }
+.category-card-meta { padding-inline: 6px; color: var(--ink-2); }
+.category-card:hover { border-color: var(--fire); }
+.category-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 700px) { .category-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .hero--food .hero-inner { grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .hero--food .hero-pass { aspect-ratio: 16 / 10; }
+  .hero-cta { width: auto; justify-self: start; padding-inline: var(--s-7); }
+}

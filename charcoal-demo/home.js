@@ -13,11 +13,6 @@ if (!status.open && status.opensAt) {
   document.querySelector('#start-order').textContent = 'Pre-order for ' + status.opensAt
 }
 
-const halfPounder = catalog.products.find(({ id }) => id === 'half-pounder-with-cheese')
-if (halfPounder) {
-  for (const node of document.querySelectorAll('#hero-price, [data-hero-price]')) node.textContent = formatPrice(halfPounder.basePricePence)
-}
-
 const deals = document.querySelector('#popular-deals')
 for (const deal of catalog.products.filter(({ popular }) => popular)) {
   const item = make('li', 'deal-card')
@@ -36,29 +31,26 @@ for (const deal of catalog.products.filter(({ popular }) => popular)) {
   deals.append(item)
 }
 
+// Explore the menu: one card per menu category, straight to that section.
 const categoryGrid = document.querySelector('#category-grid')
-for (const [index, category] of catalog.categories.entries()) {
+const covers = {
+  'meal-deals': 'deal-1', 'beef-burgers': 'half-pounder-with-cheese', 'chicken-burgers': 'chicken-burger',
+  'veggie-burgers': 'veggie-burger', shish: 'chicken-shish-medium-with-chips', 'hot-dogs': 'hot-dog-with-cheese',
+  sides: 'chips', drinks: 'coca-cola-classic',
+}
+for (const category of catalog.categories) {
   const items = catalog.products.filter(({ categoryId }) => categoryId === category.id)
   if (!items.length) continue
   const from = Math.min(...items.map(({ basePricePence }) => basePricePence))
   const item = make('li')
-  const link = make('a', 'category-row')
+  const link = make('a', 'category-card')
   link.href = './menu.html#' + category.id
-  const cover = items.find(product => !product.art) ?? items[0]
-  link.append(make('span', 'category-no', String(index + 1).padStart(2, '0')),
-    productArt(cover, { className: 'art--thumb', eager: true }),
-    make('span', 'category-row-name', category.name),
-    make('span', 'label category-row-meta', items.length + (items.length === 1 ? ' item' : ' items') + ' · from ' + formatPrice(from)))
+  const cover = items.find(product => product.id === covers[category.id]) ?? items[0]
+  link.append(productArt(cover, { className: 'art--card', eager: true }),
+    make('span', 'category-card-name', category.name),
+    make('span', 'label category-card-meta', 'From ' + formatPrice(from)))
   item.append(link)
   categoryGrid.append(item)
-}
-
-// The menu section's feature: a plated shish, built like the builder shows it.
-const featured = catalog.products.find(({ id }) => id === 'chicken-shish-medium-with-chips')
-if (featured) {
-  const feature = document.querySelector('#feature-dish')
-  feature.append(productArt(featured, { eager: true }),
-    make('span', 'feature-caption', featured.name), make('span', 'price', formatPrice(featured.basePricePence)))
 }
 
 for (const link of document.querySelectorAll('.phone-link')) {

@@ -6,7 +6,8 @@ const photo = (key, width, step = 0, motion = 'slice') => ({
 const componentPhotos = {
   beef: { asset: sharedAssets + 'beef.webp', width: .98, step: .125, offset: 0, motion: 'patty' },
   // Chicken and veggie patties stand a little proud of the bun so they read at a glance.
-  chicken: photo('chicken', 1.02, .17, 'patty'),
+  // A crispy fillet, wider than the bun and uneven (scripts/build-chicken-fillet.py).
+  chicken: { asset: './assets/chicken/fillet.webp', width: 1.16, step: .19, offset: .01, motion: 'patty' },
   veggie: photo('veggie', 1.0, .147, 'patty'),
   'dog-bottom': photo('roll-bottom', 1.08, .096, 'bread'),
   sausage: photo('sausage', .99, .058, 'patty'),
