@@ -78,12 +78,12 @@ export function productProfile(product, burgerProfile) {
       add(accessories, { ...configured, motion: 'roll', offset: .015, positionY: .14, width: configured.width * .97, step: 0 });
     } else if (roundClosers.has(key)) {
       cover = configured;
-    } else if (key === 'chips' && optionKeys.has('chips-large')) {
+    } else if (key === 'chips' && optionKeys.has('chips-bed')) {
       // Chips sold on their own: the portion choice swaps the regular and large serving.
       add(accessories, tray);
-      // The large portion is drawn clearly bigger than the regular one.
-      add(accessories, { ...configured, key: 'chips-regular', motion: 'chips', width: .56, positionY: .08, offset: 0 }, false);
-      add(accessories, { ...configured, key: 'chips-large', motion: 'chips', width: 1.04, positionY: .04, offset: -.04 }, false);
+      // One chips bed for both portions, chips at the same size; the large
+      // portion adds a second heap on top that drops in.
+      add(accessories, { ...configured, key: 'chips-bed', motion: 'chips', width: 1.0, positionY: .04, offset: -.02 }, false);
       add(accessories, { ...configured, key: 'chips-large-heap', motion: 'chips', width: .86, positionY: .15, offset: .08, restingAngle: 7 }, false);
     } else if (key === 'chips') {
       const width = meal ? .46 : 1.03;
@@ -128,10 +128,14 @@ export function productProfile(product, burgerProfile) {
   }
 
   const represented = new Set(main.map(layer => layer.key));
+  let sauceLane = 0;
   for (const layer of reference.values()) {
     if (!optionKeys.has(layer.key) || represented.has(layer.key)) continue;
     const scale = mainScale * (hotDog && !layer.sauce ? .74 : 1);
-    const placed = hotDog && !meal && layer.sauce ? { offset: 0, positionY: .105, width: .80, path: 'zigzag' } :
+    // Chips: sauce squeezed in a zigzag along the heap, not the burger spiral.
+    const chipsSauce = layer.sauce && optionKeys.has('chips-bed')
+    const placed = chipsSauce ? { offset: -.02, positionY: .17 + (sauceLane++ % 3) * .035, width: .78, path: 'zigzag' } :
+      hotDog && !meal && layer.sauce ? { offset: 0, positionY: .105, width: .80, path: 'zigzag' } :
       hotDog && !meal && openRoll[layer.key] ? { ...openRoll[layer.key], step: 0 } :
       {};
     add(main, {
