@@ -81,7 +81,7 @@ export function createSauceEngine({ stage, host, layer = host, bottle, targets, 
   const buffer = document.createElement('canvas')
   const bufferContext = buffer.getContext('2d')
   layer.append(canvas)
-  let view = { ox: 0, oy: 0, s: 0, scale: 1 }
+  let view = { ox: 0, oy: 0, s: 0, scale: 1, bx: 0, by: 0 }
   let frame = 0
   let sauces = []
   const now = () => performance.now()
@@ -100,7 +100,12 @@ export function createSauceEngine({ stage, host, layer = host, bottle, targets, 
       surface.width = Math.round(stageBox.width * scale)
       surface.height = Math.round(stageBox.height * scale)
     }
-    view = { ox: hostBox.left + hostBox.width / 2 - stageBox.left, oy: hostBox.bottom - stageBox.top, s: hostBox.width, scale }
+    view = {
+      ox: hostBox.left + hostBox.width / 2 - stageBox.left, oy: hostBox.bottom - stageBox.top, s: hostBox.width, scale,
+      // The bottle is placed from the layer's centre and foot; the sauce from the
+      // host's. This is the shift between them (zero when they are the same box).
+      bx: hostBox.left + hostBox.width / 2 - (layerBox.left + layerBox.width / 2), by: hostBox.bottom - layerBox.bottom,
+    }
   }
 
   function progressOf(entry, time) {
@@ -184,6 +189,7 @@ export function createSauceEngine({ stage, host, layer = host, bottle, targets, 
         context: bufferContext, bottle, canvas: { style: {} }, traceDepth: 0, layer: pouring.layer,
         elapsed: time - pouring.t0, timings: sauceTimings, width: s, canvasSize: 0, verticalRoom: s * 2,
       })
+      if (view.bx || view.by) bottle.style.transform = `translate(${view.bx}px, ${view.by}px) ` + bottle.style.transform
       onStatus('saucing', 'Adding ' + sauceLabel(pouring.layer) + '…')
     } else {
       bottle.style.visibility = 'hidden'
