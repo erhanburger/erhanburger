@@ -19,7 +19,7 @@ export function createMealSides({ rig, options, chips, animate, drop }) {
   function update(selection) {
     const choice = options.find(option => selection.has(option.id) && option.layerKeys?.some(key => key.startsWith('drink-')))
     const id = choice?.id ?? 'none'
-    if (drink?.dataset.choice === id) return
+    if (drink?.dataset.drink === id) return
     const old = drink
     if (old) {
       const run = animate(old, [{ opacity: getComputedStyle(old).opacity }, { opacity: 0, transform: 'translateY(-12%)' }], { duration: 200 })
@@ -30,7 +30,7 @@ export function createMealSides({ rig, options, chips, animate, drop }) {
     drink.className = 'meal-side meal-drink' + (choice ? '' : ' is-placeholder')
     drink.alt = ''
     drink.src = choice ? choice.cutout ?? choice.image : placeholder
-    drink.dataset.choice = id
+    drink.dataset.drink = id
     drink.style.width = (choice?.sceneWidth ? choice.sceneWidth * .36 : .15) * 100 + '%'
     rig.append(drink)
     if (choice && old) drop(drink, 0)
